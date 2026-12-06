@@ -76,7 +76,7 @@ function AboutPage() {
           <div className="about-content">
             <ExperienceRow
               company="Amigos Interpreters & Translators"
-              role="Business Analyst & Developer"
+              role="Business Systems Analyst and Developer"
               period="July 2026–Present"
               desc="Building a staff web platform and interpreter mobile app for a Hobart interpreting business, replacing fragmented email and paper processes with connected job matching, compliance, completion, and payment workflows. Combining business analysis, product ownership, and software development to improve operational efficiency, streamline communication, strengthen compliance, and save time for staff and interpreters."
               details={[

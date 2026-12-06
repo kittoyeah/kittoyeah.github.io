@@ -27,7 +27,7 @@ window.PROJECTS = [
     id: "amigo",
     title: "Amigos Translate",
     desc: "A staff web platform and interpreter mobile app for a Hobart interpreting business, replacing email and paper with one workflow for dispatch, interpreter matching, compliance, job completion, and pay approval. Winner of the University of Tasmania Outstanding ICT Individual Project award.",
-    role: "Business Analyst & Developer",
+    role: "Business Systems Analyst and Developer",
     tags: ["Software Engineering", "Next.js", "React Native", "TypeScript", "PostgreSQL", "Business Process Improvement"],
     tools: ["Next.js", "React", "React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
     toolsLabel: "Stack",
@@ -140,7 +140,7 @@ window.PROJECTS = [
       {
         stage: "Tickets and backlog",
         hats: ["Analyst", "Product owner"],
-        copy: "The workflow is broken into user stories with written acceptance criteria, then prioritised so the first release covers dispatch through to pay approval."
+        copy: "The workflow is broken into user stories with written acceptance criteria, tracked as tickets in Linear (AMI ids) and prioritised in the backlog so the first release covers dispatch through to pay approval."
       },
       {
         stage: "Design",
@@ -155,17 +155,17 @@ window.PROJECTS = [
       {
         stage: "CI",
         hats: ["Developer"],
-        copy: "Each change is checked against its acceptance criteria before it is accepted, so regressions show up early."
+        copy: "GitHub CI runs four required checks, and a change cannot merge to staging until they pass, so regressions show up early."
       },
       {
         stage: "Release",
         hats: ["Developer", "Product owner"],
-        copy: "The web platform deploys on Vercel and the mobile app is built with Expo. The release decision stays with the person who owns the requirements."
+        copy: "Merged work lands on staging first. The web platform deploys on Vercel and the mobile app is built with Expo. Promotion to production happens after UAT, and the release decision stays with the person who owns the requirements."
       },
       {
         stage: "UAT",
         hats: ["Analyst", "Product owner"],
-        copy: "The owner and interpreter users validate what shipped against the real workflow, and their feedback goes back into the backlog."
+        copy: "The owner and interpreter users validate what is on staging against the real workflow before it is promoted to production, and their feedback goes back into the Linear backlog."
       }
     ],
     modules: [
