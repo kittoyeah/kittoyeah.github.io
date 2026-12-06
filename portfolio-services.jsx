@@ -3,15 +3,13 @@ const SERVICE_BLOCKS = [
   {
     id: 'discover',
     title: 'Discover',
-    summary: 'Understand the problem before choosing a solution.',
-    body: 'I use Design Thinking to find out what is really going wrong. I interview the people who do the work, run workshops that get everyone looking at the same picture, and map how the process runs today.',
+    summary: 'Business process analysis and improvement, before any software is chosen.',
     gets: [
-      'Interviews with owners, staff and customers',
-      'A Design Thinking workshop to frame the problem and align the team',
-      'Journey and process maps of how the work runs today',
-      'A problem statement everyone agrees on',
+      { term: 'Stakeholder interviews', desc: 'with owners, staff and customers, to see how the work is done today' },
+      { term: 'Design Thinking workshops', desc: 'to frame the problem and get the team aligned' },
+      { term: 'Process mapping', desc: 'the current process mapped end to end' },
+      { term: 'Gap analysis', desc: 'bottlenecks, double handling and manual work, prioritised by impact' },
     ],
-    proof: '20+ Design Thinking workshops for organisations including SCG, PTT EP and Central Group.',
     photos: [
       { src: '/assets/workshop-design-thinking.webp', alt: 'Chris Kittichod speaking at a Design Thinking workshop', width: 1600, height: 1134 },
       { src: '/assets/workshop-flipchart.webp', alt: 'Chris Kittichod facilitating a workshop beside a flipchart of sticky notes', width: 1600, height: 1066 },
@@ -20,28 +18,24 @@ const SERVICE_BLOCKS = [
   {
     id: 'plan',
     title: 'Plan',
-    summary: 'Turn the problem into a system I can build.',
-    body: 'I look at the legacy system or paper process you want to replace and design what takes its place: what the system does, how it is structured, which tools it runs on, and what goes into the first release.',
+    summary: 'Solution design, from requirements to a scoped first release.',
     gets: [
-      'A review of the legacy system or paper process being replaced',
-      'System design: data model, features and modules',
-      'Tool and platform choices',
-      'Scope, MVP and functional requirements',
+      { term: 'Requirements', desc: 'functional requirements and user stories, prioritised with you' },
+      { term: 'Solution design', desc: 'features, modules and data model for the new system' },
+      { term: 'Technology selection', desc: 'platforms and tools that fit the business' },
+      { term: 'Scope and roadmap', desc: 'an MVP for the first release and a roadmap for what follows' },
     ],
-    proof: 'Three years as a business analyst and product owner across insurance, health tech and a service marketplace.',
   },
   {
     id: 'build',
     title: 'Build',
-    summary: 'Build it, test it, and put it in people’s hands.',
-    body: 'I build the web and mobile apps myself, using agentic AI engineering, then go page by page and screen by screen to get the UX and UI right. I stay through testing and release until the people using it say it works.',
+    summary: 'Custom web and mobile applications, from business websites to internal systems.',
     gets: [
-      'Staff web platforms and mobile apps',
-      'Backend services, integrations and email workflows',
-      'Screen-by-screen UX and UI refinement',
-      'Testing, release and user acceptance',
+      { term: 'UX/UI design', desc: 'every screen designed around the people who use it' },
+      { term: 'Development', desc: 'built in stages against the requirements we defined, with regular demos' },
+      { term: 'Testing', desc: 'user acceptance testing with your team before go-live' },
+      { term: 'Deployment and support', desc: 'hosting, staff training, maintenance and new features after launch' },
     ],
-    proof: 'Amigos Translate, a staff web platform and interpreter app, live in Hobart. Winner, University of Tasmania Outstanding ICT Individual Project.',
     link: { to: '/works/amigo', label: 'Read the Amigos case study' },
     photos: [
       { src: '/assets/amigos-translate-hero.webp', alt: 'Amigos Translate: staff web app jobs page beside the interpreter phone app showing a job offer', width: 2400, height: 1350, single: true },
@@ -78,12 +72,9 @@ function ServicesPage() {
                 <p className="lede service-summary">{block.summary}</p>
               </div>
               <div className="service-copy">
-                <p>{block.body}</p>
-                <h3 className="meta-label">What you get</h3>
                 <ul className="service-list">
-                  {block.gets.map(item => <li key={item}>{item}</li>)}
+                  {block.gets.map(item => <li key={item.term}><strong>{item.term}:</strong> {item.desc}</li>)}
                 </ul>
-                <p className="service-proof">{block.proof}</p>
                 {block.link && (
                   <p className="service-link">
                     <NavTo to={block.link.to} className="text-link">{block.link.label}</NavTo>

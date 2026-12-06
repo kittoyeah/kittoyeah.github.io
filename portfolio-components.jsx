@@ -367,7 +367,7 @@ function Footer() {
         <div className="footer-line">
           <span className="footer-brand">Chris Kittichod</span>
           <span aria-hidden="true">·</span>
-          <span>Software engineer in Hobart, Australia</span>
+          <span>Product engineer in Hobart, Tasmania</span>
         </div>
         <div className="footer-links">
           <a href="/llms.txt">llms.txt</a>

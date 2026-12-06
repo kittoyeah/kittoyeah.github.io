@@ -225,9 +225,9 @@ function HomePage() {
 }
 
 const SERVICES = [
-  { title: 'Discover', desc: 'Understand the problem before choosing a solution, using Design Thinking.' },
-  { title: 'Plan', desc: 'Turn the problem into a system I can build: design, tools, scope and MVP.' },
-  { title: 'Build', desc: 'Build it, test it, and put it in people\u2019s hands.' },
+  { title: 'Discover', desc: 'Business process analysis and improvement, using Design Thinking.' },
+  { title: 'Plan', desc: 'Solution design: requirements, technology, scope and MVP.' },
+  { title: 'Build', desc: 'Custom web and mobile applications, from websites to internal systems.' },
 ];
 
 const TOOLKIT = ['React', 'TypeScript', 'Node.js', 'Next.js', 'React Native', 'PostgreSQL', 'Prisma', 'Supabase', 'SQL', 'AWS', 'GitHub', 'Playwright', 'Claude Code', 'Jira', 'Confluence', 'Figma', 'Miro'];
