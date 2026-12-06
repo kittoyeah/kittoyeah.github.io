@@ -57,8 +57,8 @@ function AmigoFeature({ project }) {
           <figure className="award-hero">
             <img
               src="/assets/amigos-translate-hero.webp"
-              alt="Amigos Translate: staff web app jobs page, with the Amigos logo"
-              width="2400" height="1500" loading="lazy" decoding="async"
+              alt="Amigos Translate: staff web app jobs page beside the interpreter phone app showing a job offer"
+              width="2400" height="1350" loading="lazy" decoding="async"
             />
           </figure>
         </div>
