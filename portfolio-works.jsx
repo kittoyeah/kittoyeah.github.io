@@ -237,10 +237,18 @@ function RequirementsSample({ sample }) {
 }
 
 function BentoGrid({ items }) {
+  // Two columns: a wide card takes a full row, and a lone last card also takes the full row.
+  let col = 0;
+  const spans = items.map((it, i) => {
+    if (it.wide) { col = 0; return true; }
+    const alone = i === items.length - 1 && col === 0;
+    col = alone ? 0 : (col + 1) % 2;
+    return alone;
+  });
   return (
     <div className="case-bento">
-      {items.map(it => (
-        <div key={it.name} className={`case-bento-card${it.wide ? ' case-bento-card--wide' : ''}`}>
+      {items.map((it, i) => (
+        <div key={it.name} className={`case-bento-card${spans[i] ? ' case-bento-card--wide' : ''}`}>
           <h3>{it.name}</h3>
           {it.bullets ? (
             <ul>
@@ -505,8 +513,8 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
 
         {!disablePrevNext && (prev || next) && (
           <nav className="case-prevnext" aria-label="More case studies">
-            {prev ? <PrevNextCard project={prev} dir="prev" /> : <div />}
-            {next ? <PrevNextCard project={next} dir="next" /> : <div />}
+            {prev && <PrevNextCard project={prev} dir="prev" />}
+            {next && <PrevNextCard project={next} dir="next" />}
           </nav>
         )}
 
@@ -701,7 +709,7 @@ function PullQuote({ quote, supporting, supportingOutside = false }) {
 
 function CardGrid({ items }) {
   return (
-    <ol className="case-cards">
+    <ol className={`case-cards case-cards--n${items.length}`}>
       {items.map((item, i) => (
         <li key={i}>
           <span className="display-numeral case-card-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
@@ -979,10 +987,8 @@ function WritingPage() {
       <div className="page-shell">
         <FadeIn>
           <header className="writing-head">
-            <div>
-              <h1>Writing</h1>
-              <p className="lede">Write-ups on discovery, requirements, and delivery, grouped by the work they came from. Pick a group to read its pieces.</p>
-            </div>
+            <h1>Writing</h1>
+            <p className="lede">Write-ups on discovery, requirements, and delivery, grouped by the work they came from. Pick a group to read its pieces.</p>
             <span className="meta-label">{total} pieces</span>
           </header>
         </FadeIn>
@@ -1012,16 +1018,18 @@ function WritingHubCard({ group }) {
       <div className="writing-hub-main">
         <h2 className="build-note-title">{name}</h2>
         {tagline && <p className="writing-hub-tagline">{tagline}</p>}
+      </div>
+      <div className="writing-hub-side">
         {themes.length > 0 && (
           <div className="tag-list" aria-label={`${name} themes`}>
             {themes.map(t => <span key={t}>{t}</span>)}
           </div>
         )}
+        <span className="writing-hub-cta">
+          <span className="meta-label">{label}</span>
+          <span className="writing-hub-read">Read {label} <IconArrowUpRight size={14} /></span>
+        </span>
       </div>
-      <span className="writing-hub-cta">
-        <span className="meta-label">{label}</span>
-        <span className="writing-hub-read">Read {label} <IconArrowUpRight size={14} /></span>
-      </span>
     </NavTo>
   );
 }
@@ -1079,8 +1087,10 @@ function WritingRow({ note }) {
   return (
     <NavTo to={`/writing/${note.id}`} className="build-note-link writing-row">
       <h2 className="build-note-title">{note.title}</h2>
-      <p className="build-note-desc">{note.desc}</p>
-      <span className="meta-label writing-row-meta">{[note.year, meta].filter(Boolean).join('  ·  ')}</span>
+      <div className="writing-row-body">
+        <p className="build-note-desc">{note.desc}</p>
+        <span className="meta-label writing-row-meta">{[note.year, meta].filter(Boolean).join('  ·  ')}</span>
+      </div>
       <span className="build-note-arrow" aria-hidden="true"><IconArrowUpRight size={22} /></span>
     </NavTo>
   );

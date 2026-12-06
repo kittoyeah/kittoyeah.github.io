@@ -246,13 +246,13 @@ function RedirectTo({ to, navigate }) {
 
 function NotFoundPage({ onBack }) {
   return (
-    <section style={{ padding: 'clamp(8rem, 14vw, 12rem) 1.5rem 6rem', minHeight: '70vh' }}>
-      <div style={{ maxWidth: '64rem', margin: '0 auto' }}>
-        <span className="mono-label" style={{ display: 'block', marginBottom: '1rem' }}>404</span>
-        <h1 style={{ margin: '0 0 1rem' }}>Page not found</h1>
-        <p style={{ color: 'var(--color-muted)', lineHeight: 1.7, margin: '0 0 2rem' }}>This portfolio page does not exist or has moved.</p>
+    <section className="not-found">
+      <div className="page-shell">
+        <span className="mono-label">404</span>
+        <h1>Page not <em>found</em></h1>
+        <p>This portfolio page does not exist or has moved.</p>
         <button type="button" onClick={onBack} className="button-link button-link--primary">
-          Back home
+          Back home <IconArrowUpRight size={14} />
         </button>
       </div>
     </section>

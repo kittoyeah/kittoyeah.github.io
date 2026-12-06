@@ -15,7 +15,6 @@ function AboutPage() {
           <FadeIn>
             <div className="about-hero-grid">
               <div className="about-hero-copy">
-                <p className="eyebrow">About</p>
                 <h1 id="about-heading">About</h1>
                 <p className="lede about-lede">
                   I’m a software engineer who began as a Technical Business Analyst, and I still start with the people closest to a process. I map the current workflow, surface constraints, and turn what I learn into structured, testable requirements: data models, user stories, acceptance criteria, and functional specifications a delivery team can build from.
@@ -80,10 +79,12 @@ function AboutPage() {
         <div className="page-shell">
           <div className="section-head section-head--split">
             <h2 id="career-heading">Career <em>path</em></h2>
-            <p>Business analysis, facilitation, and hands-on product delivery across Thailand and Tasmania.</p>
-          </div>
-          <div className="resume-actions">
-            <a className="button-link button-link--primary" href="/assets/chris-kittichod-resume.pdf">Resume in PDF <IconArrowUpRight size={14} /></a>
+            <div className="career-head-aside">
+              <p>Business analysis, facilitation, and hands-on product delivery across Thailand and Tasmania.</p>
+              <div className="resume-actions">
+                <a className="button-link button-link--primary" href="/assets/chris-kittichod-resume.pdf">Resume in PDF <IconArrowUpRight size={14} /></a>
+              </div>
+            </div>
           </div>
           <div className="cv-list">
             <ExperienceRow
@@ -211,34 +212,61 @@ function ContactLink({ label, href, external }) {
 }
 
 function ContactForm() {
+  const [errors, setErrors] = React.useState({});
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const validate = values => {
+    const next = {};
+    if (!values.name) next.name = 'Enter your name.';
+    if (!values.email) next.email = 'Enter your email address.';
+    else if (!emailPattern.test(values.email)) next.email = 'Enter a valid email address, for example name@example.com.';
+    if (!values.message) next.message = 'Write a short message.';
+    return next;
+  };
+
   const handleSubmit = event => {
     event.preventDefault();
     const form = event.currentTarget;
-    const name = form.elements.name.value.trim();
-    const email = form.elements.email.value.trim();
-    const message = form.elements.message.value.trim();
-    if (!name || !email || !message) return;
-    window.location.href = `mailto:chris.kittichod@gmail.com?subject=Portfolio Enquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(message)}%0A%0AFrom: ${encodeURIComponent(email)}`;
+    const values = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      message: form.elements.message.value.trim(),
+    };
+    const next = validate(values);
+    setErrors(next);
+    const firstInvalid = ['name', 'email', 'message'].find(key => next[key]);
+    if (firstInvalid) {
+      form.elements[firstInvalid].focus();
+      return;
+    }
+    const subject = encodeURIComponent(`Portfolio Enquiry from ${values.name}`);
+    window.location.href = `mailto:chris.kittichod@gmail.com?subject=${subject}&body=${encodeURIComponent(values.message)}%0A%0AFrom: ${encodeURIComponent(values.email)}`;
+  };
+
+  const clearError = key => {
+    if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
   };
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
-      <FormField id="name" label="Name" type="text" placeholder="Chris Kittichod" autoComplete="name" required />
-      <FormField id="email" label="Email" type="email" placeholder="name@example.com" autoComplete="email" spellCheck={false} required />
+    <form className="contact-form" onSubmit={handleSubmit} noValidate>
+      <FormField id="name" label="Name" type="text" placeholder="Chris Kittichod" autoComplete="name" error={errors.name} onInput={() => clearError('name')} required />
+      <FormField id="email" label="Email" type="email" placeholder="name@example.com" autoComplete="email" spellCheck={false} error={errors.email} onInput={() => clearError('email')} required />
       <div className="form-field">
         <label htmlFor="message">Message</label>
-        <textarea className="form-control" id="message" name="message" rows="5" placeholder="What are you working on?" required />
+        <textarea className="form-control" id="message" name="message" rows="5" placeholder="What are you working on?" aria-invalid={errors.message ? 'true' : undefined} aria-describedby={errors.message ? 'message-error' : undefined} onInput={() => clearError('message')} required />
+        {errors.message && <p className="form-error" id="message-error" role="alert">{errors.message}</p>}
       </div>
       <button className="button-link button-link--primary" type="submit">Send message</button>
     </form>
   );
 }
 
-function FormField({ id, label, type, placeholder, autoComplete, spellCheck, required }) {
+function FormField({ id, label, type, placeholder, autoComplete, spellCheck, required, error, onInput }) {
   return (
     <div className="form-field">
       <label htmlFor={id}>{label}</label>
-      <input className="form-control" id={id} name={id} type={type} placeholder={placeholder} autoComplete={autoComplete} spellCheck={spellCheck} required={required} />
+      <input className="form-control" id={id} name={id} type={type} placeholder={placeholder} autoComplete={autoComplete} spellCheck={spellCheck} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-error` : undefined} onInput={onInput} />
+      {error && <p className="form-error" id={`${id}-error`} role="alert">{error}</p>}
     </div>
   );
 }

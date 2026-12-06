@@ -72,7 +72,7 @@ function HomePage() {
     .filter(Boolean);
 
   return (
-    <div>
+    <div className="home-page">
       <section className="home-hero">
         <div className="page-shell">
           <FadeIn>
