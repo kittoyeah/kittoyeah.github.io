@@ -204,21 +204,24 @@ function FadeInView({ children, className = '', delay = 0 }) {
 }
 
 // ── ExperienceRow ─────────────────────────────────────────────
-function ExperienceRow({ company, role, period, desc, details = [], tech }) {
+function ExperienceRow({ company, role, period, desc, details = [], tech, current = false }) {
   return (
-    <article className="experience-row">
-      <div className="experience-head">
-        <h3>{company}</h3>
-        <span className="experience-period">{period}</span>
+    <article className={`cv-row${current ? ' cv-row--current' : ''}`}>
+      <p className="cv-period">
+        {period}
+        {current && <span className="cv-now">Current</span>}
+      </p>
+      <div className="cv-body">
+        <h3 className="cv-company">{company}</h3>
+        <p className="cv-role">{role}</p>
+        {desc && <p className="cv-desc">{desc}</p>}
+        {details.length > 0 && (
+          <ul className="cv-details">
+            {details.map(detail => <li key={detail}>{detail}</li>)}
+          </ul>
+        )}
+        {tech && <p className="cv-tech"><strong>Tech stack</strong> {tech}</p>}
       </div>
-      <p className="experience-role">{role}</p>
-      {desc && <p className="experience-desc">{desc}</p>}
-      {details.length > 0 && (
-        <ul className="experience-details">
-          {details.map(detail => <li key={detail}>{detail}</li>)}
-        </ul>
-      )}
-      {tech && <p className="experience-tech"><strong>Tech stack:</strong> {tech}</p>}
     </article>
   );
 }
@@ -250,7 +253,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-line">
-        <span>Chris Kittichod</span>
+        <span className="footer-brand">Chris Kittichod</span>
         <span aria-hidden="true">·</span>
         <span>Software Engineer · Hobart, Australia</span>
       </div>
@@ -462,28 +465,26 @@ function CommandPalette() {
   return (
     <div className="command-overlay" role="dialog" aria-modal="true" aria-label="Search" onMouseDown={close}>
       <div ref={panelRef} className="command-panel" onMouseDown={e => e.stopPropagation()} onKeyDown={onKeyDown}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1rem', borderBottom: '1px solid var(--color-line)', color: 'var(--color-muted)' }}>
+        <div className="cp-head">
           <IconSearch size={16} />
-          <input ref={inputRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search projects and pages…"
-            aria-label="Search projects and pages" spellCheck={false}
-            style={{ flex: 1, background: 'none', border: 'none', outline: 'none', color: 'var(--color-ink)', fontSize: '16px', fontFamily: 'inherit' }} />
-          <kbd style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-label)', border: '1px solid var(--color-line)', borderRadius: 'var(--radius-input)', padding: '0.25rem 0.5rem' }}>ESC</kbd>
+          <input ref={inputRef} className="cp-input" value={query} onChange={e => setQuery(e.target.value)} placeholder="Search projects and pages…"
+            aria-label="Search projects and pages" spellCheck={false} />
+          <kbd className="cp-kbd">ESC</kbd>
         </div>
-        <div style={{ maxHeight: '52vh', overflowY: 'auto', padding: '0.5rem' }}>
+        <div className="cp-list">
           {results.length === 0 ? (
-            <p style={{ padding: '1.5rem 1rem', margin: 0, color: 'var(--color-muted)', fontSize: '14px' }}>No matches for “{query}”.</p>
+            <p className="cp-empty">No matches for “{query}”.</p>
           ) : results.map((item, i) => (
             <React.Fragment key={item.kind + item.id}>
               {(i === 0 || results[i - 1].kind !== item.kind) && (
-                <p className="meta-label" style={{ padding: 'var(--space-xs) var(--space-xs) var(--space-3xs)' }}>{item.kind}</p>
+                <p className="meta-label cp-group">{item.kind}</p>
               )}
-              <button type="button" onMouseEnter={() => setActive(i)} onClick={() => go(item)}
-                style={{ display: 'flex', alignItems: 'center', gap: '1rem', width: '100%', textAlign: 'left', padding: '0.75rem', border: 'none', borderRadius: 'var(--radius-input)', cursor: 'pointer', background: i === active ? 'var(--color-surface)' : 'transparent' }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <p style={{ margin: 0, fontSize: '14.5px', fontWeight: 600, color: 'var(--color-ink)', fontFamily: 'var(--font-display)' }}>{item.title}</p>
-                  <p style={{ margin: '0.25rem 0 0', fontSize: '12.5px', color: 'var(--color-muted)', lineHeight: 1.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.subtitle}</p>
+              <button type="button" className={`cp-item${i === active ? ' is-active' : ''}`} onMouseEnter={() => setActive(i)} onClick={() => go(item)}>
+                <div className="cp-text">
+                  <p className="cp-title">{item.title}</p>
+                  <p className="cp-sub">{item.subtitle}</p>
                 </div>
-                <IconArrowUpRight size={12} style={{ color: 'var(--color-label)', flexShrink: 0 }} />
+                <IconArrowUpRight size={14} className="cp-arrow" />
               </button>
             </React.Fragment>
           ))}

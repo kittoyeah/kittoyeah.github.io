@@ -2,40 +2,41 @@
 function WorksPage() {
   const projects = window.PROJECTS.filter(project => !project.hidden);
   return (
-    <section className="content-section content-section--roomy" style={{ paddingTop: 'clamp(7rem, 13vw, 9rem)' }}>
+    <section className="content-section works-page">
       <div className="page-shell">
         <FadeIn>
-          <header className="section-head">
+          <header className="works-head">
             <h1>Works</h1>
-            <p>Projects I’ve built while studying for my Master of Information Technology and Systems at the University of Tasmania.</p>
+            <p className="lede">Projects I’ve built while studying for my Master of Information Technology and Systems at the University of Tasmania.</p>
           </header>
         </FadeIn>
 
-        <div className="projects-grid">
-          {projects.map((project, i) => (
-            <div key={project.id} className={i === 0 ? 'span-2' : ''}>
-              <WorksCard project={project} />
-            </div>
-          ))}
+        {projects[0] && <WorksCard project={projects[0]} lead />}
+
+        <div className="works-grid">
+          {projects.slice(1).map(project => <WorksCard key={project.id} project={project} />)}
         </div>
       </div>
     </section>
   );
 }
 
-function WorksCard({ project }) {
+function WorksCard({ project, lead = false }) {
   return (
-    <NavTo to={`/works/${project.id}`} className="project-card-link">
+    <NavTo to={`/works/${project.id}`} className={`project-card-link${lead ? ' project-card-link--lead' : ''}`}>
       <div className="project-card-media">
         <img src={project.image} alt="" referrerPolicy="no-referrer" loading="lazy" />
       </div>
-      <div className="project-card-meta">
-        <h2>{project.title}</h2>
-        <span className="meta-label">{project.year}</span>
-      </div>
-      <p>{project.desc}</p>
-      <div className="tag-list" aria-label={`${project.title} tags`}>
-        {project.tags.map(tag => <span key={tag}>{tag}</span>)}
+      <div className="project-card-body">
+        {lead && project.badge && <p className="project-card-badge">{project.badge}</p>}
+        <div className="project-card-meta">
+          <h2>{project.title}</h2>
+          <span className="meta-label">{project.year}</span>
+        </div>
+        <p className="project-card-desc">{project.desc}</p>
+        <div className="tag-list" aria-label={`${project.title} tags`}>
+          {project.tags.map(tag => <span key={tag}>{tag}</span>)}
+        </div>
       </div>
     </NavTo>
   );
@@ -143,9 +144,9 @@ function getSectionDefs(project, buildNotes, galleryItems = []) {
     solution: { label: 'Solution', has: !!project.solution, render: () => (
       <>
         <TextBlock content={project.solution} />
-        {project.conceptTranslations && <div style={{ marginTop: '1.25rem' }}><ConceptTranslationTable items={project.conceptTranslations} /></div>}
-        {project.stakeholderNeeds && <div style={{ marginTop: '1.25rem' }}><StakeholderNeedTable items={project.stakeholderNeeds} /></div>}
-        {project.solutionFollowup && <div style={{ marginTop: '1.25rem' }}><TextBlock content={project.solutionFollowup} /></div>}
+        {project.conceptTranslations && <div className="case-gap"><ConceptTranslationTable items={project.conceptTranslations} /></div>}
+        {project.stakeholderNeeds && <div className="case-gap"><StakeholderNeedTable items={project.stakeholderNeeds} /></div>}
+        {project.solutionFollowup && <div className="case-gap"><TextBlock content={project.solutionFollowup} /></div>}
       </>
     ) },
     beforeAfter: { label: 'Before / After', compact: true, has: !!project.beforeAfter, render: () => <BeforeAfter pairs={project.beforeAfter} /> },
@@ -154,7 +155,7 @@ function getSectionDefs(project, buildNotes, galleryItems = []) {
     myContribution: { label: 'My Contribution', has: !!project.myContribution, render: () => (
       <>
         <TextBlock content={project.myContribution} />
-        {project.workPhases && <div style={{ marginTop: '1.5rem' }}><WorkPhaseList phases={project.workPhases} /></div>}
+        {project.workPhases && <div className="case-gap"><WorkPhaseList phases={project.workPhases} /></div>}
       </>
     ) },
     timeline: { label: 'End-to-end delivery', has: !!project.timeline, render: () => <DeliveryTimeline stages={project.timeline} /> },
@@ -173,7 +174,7 @@ function getSectionDefs(project, buildNotes, galleryItems = []) {
     nextStage: { label: "What's Next", has: !!project.nextStage && project.id !== 'sabaihub', render: () => (
       <>
         <TextBlock content={project.nextStage} />
-        {project.plannedImprovements && <div style={{ marginTop: '1.5rem' }}><CardGrid items={project.plannedImprovements} /></div>}
+        {project.plannedImprovements && <div className="case-gap"><CardGrid items={project.plannedImprovements} /></div>}
       </>
     ) },
     screenshots: { label: 'Screenshots', has: !!project.screenshots, render: () => <ScreenshotsBlock screenshots={project.screenshots} /> },
@@ -183,51 +184,52 @@ function getSectionDefs(project, buildNotes, galleryItems = []) {
 function ArchitectureBlock({ architecture, title }) {
   return (
     <div>
-      <div style={{ border: '1px solid var(--color-line)', borderRadius: '6px', overflow: 'hidden', background: 'var(--color-surface)' }}>
-        <img src={architecture.image} alt={`${title} system architecture`} referrerPolicy="no-referrer" style={{ width: '100%', display: 'block' }} />
+      <div className="case-figure">
+        <img src={architecture.image} alt={`${title} system architecture`} referrerPolicy="no-referrer" />
       </div>
-      {architecture.caption && <div style={{ marginTop: '1.5rem' }}><TextBlock content={architecture.caption} /></div>}
+      {architecture.caption && <div className="case-gap"><TextBlock content={architecture.caption} /></div>}
     </div>
   );
 }
 
 function RequirementsSample({ sample }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ border: '1px solid var(--color-line)', background: 'var(--color-surface)', padding: '1.25rem' }}>
-        <p style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-accent)', margin: '0 0 0.5rem' }}>User Story</p>
-        <p style={{ margin: 0, fontSize: '14.5px', color: 'var(--color-ink)', lineHeight: 1.7 }}>{sample.story}</p>
+    <div className="case-req">
+      <div className="case-req-story">
+        <p className="meta-label">User story</p>
+        <p className="case-req-story-text">{sample.story}</p>
       </div>
 
       <div>
-        <p style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-label)', margin: '0 0 0.5rem' }}>Acceptance Criteria</p>
-        {sample.acceptanceCriteria.map((c, i) => (
-          <div key={i} style={{ display: 'flex', gap: '0.75rem', padding: '0.5rem 0', borderTop: '1px solid var(--color-line)', fontSize: '13.5px', color: 'var(--color-muted)', lineHeight: 1.65 }}>
-            <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-accent)', flexShrink: 0, paddingTop: '0.25rem' }}>AC-{String(i + 1).padStart(2, '0')}</span>
-            <span style={{ flex: 1, minWidth: 0 }}>{c}</span>
-          </div>
-        ))}
+        <h3 className="case-subhead">Acceptance criteria</h3>
+        <ol className="case-req-list">
+          {sample.acceptanceCriteria.map((c, i) => (
+            <li key={i}>
+              <span className="meta-label case-req-code">AC-{String(i + 1).padStart(2, '0')}</span>
+              <span>{c}</span>
+            </li>
+          ))}
+        </ol>
       </div>
 
       {sample.traceNote && (
-        <p style={{ margin: 0, padding: '0.75rem 0 0', borderTop: '1px solid var(--color-line)', fontSize: '12.5px', color: 'var(--color-label)', lineHeight: 1.65 }}>
-          <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-accent)' }}>Traceability: </span>
+        <p className="case-req-trace">
+          <strong>Traceability: </strong>
           {sample.traceNote}
         </p>
       )}
 
       {sample.prioritisation && (
         <div>
-          <p style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-label)', margin: '0 0 0.5rem' }}>Prioritisation — MVP Order</p>
-          {sample.prioritisation.map((row, i) => (
-            <div key={row.item} style={{ display: 'flex', gap: '0.75rem', padding: '0.5rem 0', borderTop: '1px solid var(--color-line)', fontSize: '13.5px', lineHeight: 1.6 }}>
-              <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-accent)', flexShrink: 0, paddingTop: '0.25rem' }}>P-{String(i + 1).padStart(2, '0')}</span>
-              <span style={{ flex: 1, minWidth: 0 }}>
-                <span style={{ color: 'var(--color-ink)', fontWeight: 500 }}>{row.item}</span>
-                <span style={{ color: 'var(--color-muted)' }}> — {row.basis}</span>
-              </span>
-            </div>
-          ))}
+          <h3 className="case-subhead">Prioritisation: MVP order</h3>
+          <ol className="case-req-list">
+            {sample.prioritisation.map((row, i) => (
+              <li key={row.item}>
+                <span className="meta-label case-req-code">P-{String(i + 1).padStart(2, '0')}</span>
+                <span><strong>{row.item}</strong> <span className="case-req-basis">{row.basis}</span></span>
+              </li>
+            ))}
+          </ol>
         </div>
       )}
     </div>
@@ -235,29 +237,17 @@ function RequirementsSample({ sample }) {
 }
 
 function BentoGrid({ items }) {
-  const [hov, setHov] = React.useState(-1);
   return (
-    <div className="bento-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 15rem), 1fr))', gap: '1rem' }}>
-      {items.map((it, i) => (
-        <div key={it.name} className={`bento-grid-card${it.wide ? ' bento-grid-card--wide' : ''}`}
-          onMouseEnter={() => setHov(i)} onMouseLeave={() => setHov(-1)}
-          style={{
-            display: 'flex', flexDirection: 'column', gap: '0.5rem', minHeight: '8.5rem',
-            border: `1px solid ${hov === i ? 'var(--accent-50)' : 'var(--color-line)'}`,
-            borderRadius: '12px', background: 'var(--color-surface)', padding: '1.5rem',
-            transition: 'border-color 0.2s',
-          }}>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1.05rem', letterSpacing: '-0.01em', color: 'var(--color-ink)', margin: '0 0 0.25rem' }}>{it.name}</h3>
+    <div className="case-bento">
+      {items.map(it => (
+        <div key={it.name} className={`case-bento-card${it.wide ? ' case-bento-card--wide' : ''}`}>
+          <h3>{it.name}</h3>
           {it.bullets ? (
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              {it.bullets.map(b => (
-                <li key={b} style={{ position: 'relative', paddingLeft: '1rem', fontSize: '13.5px', color: 'var(--color-muted)', lineHeight: 1.5 }}>
-                  <span aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, color: 'var(--color-accent)' }}>•</span>{b}
-                </li>
-              ))}
+            <ul>
+              {it.bullets.map(b => <li key={b}>{b}</li>)}
             </ul>
           ) : (
-            <p style={{ fontSize: '13.5px', color: 'var(--color-muted)', lineHeight: 1.6, margin: 0 }}>{it.points}</p>
+            <p>{it.points}</p>
           )}
         </div>
       ))}
@@ -267,11 +257,11 @@ function BentoGrid({ items }) {
 
 function ModuleTable({ modules }) {
   return (
-    <div style={{ border: '1px solid var(--color-line)', borderRadius: '6px', overflow: 'hidden' }}>
-      {modules.map((m, i) => (
-        <div key={m.name} className="module-row" style={{ display: 'grid', gridTemplateColumns: 'minmax(9rem, 0.34fr) 1fr', gap: '1.25rem', padding: '1rem 1.25rem', borderTop: i === 0 ? 'none' : '1px solid var(--color-line)', background: i % 2 ? 'var(--color-surface)' : 'transparent', alignItems: 'baseline' }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '14.5px', color: 'var(--color-ink)' }}>{m.name}</span>
-          <span style={{ fontSize: '14px', color: 'var(--color-muted)', lineHeight: 1.6 }}>{m.points}</span>
+    <div className="case-table case-table--narrow">
+      {modules.map(m => (
+        <div key={m.name} className="case-table-row">
+          <span className="case-table-key">{m.name}</span>
+          <p>{m.points}</p>
         </div>
       ))}
     </div>
@@ -280,34 +270,34 @@ function ModuleTable({ modules }) {
 
 function TradeoffList({ items }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+    <ol className="case-tradeoffs">
       {items.map((it, i) => (
-        <div key={i} style={{ borderTop: '1px solid var(--color-line)', paddingTop: '1.25rem' }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '15px', color: 'var(--color-ink)', margin: '0 0 0.5rem' }}>{it.choice}</p>
-          <p style={{ fontSize: '15px', color: 'var(--color-muted)', lineHeight: 1.7, margin: 0 }}>{it.why}</p>
-        </div>
+        <li key={i}>
+          <h3>{it.choice}</h3>
+          <p>{it.why}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
 function ScreenshotsBlock({ screenshots }) {
   if (screenshots && screenshots.todo) {
     return (
-      <div style={{ border: '1px dashed var(--color-line)', borderRadius: '6px', padding: '2rem 1.5rem', textAlign: 'center', color: 'var(--color-label)', fontFamily: 'var(--font-outlier)', fontSize: '12px', letterSpacing: '0.06em' }}>
+      <p className="case-placeholder">
         Product screenshots coming soon{screenshots.note ? `: ${screenshots.note}` : ''}.
-      </div>
+      </p>
     );
   }
   const shots = Array.isArray(screenshots) ? screenshots : [];
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))', gap: '1rem' }}>
+    <div className="case-shots">
       {shots.map((s, i) => (
-        <figure key={i} style={{ margin: 0 }}>
-          <div style={{ border: '1px solid var(--color-line)', borderRadius: '6px', overflow: 'hidden', background: 'var(--color-surface)' }}>
-            <img src={s.src} alt={s.caption || ''} referrerPolicy="no-referrer" style={{ width: '100%', display: 'block' }} />
+        <figure key={i}>
+          <div className="case-figure">
+            <img src={s.src} alt={s.caption || ''} referrerPolicy="no-referrer" />
           </div>
-          {s.caption && <figcaption style={{ fontSize: '12.5px', color: 'var(--color-muted)', margin: '0.5rem 0 0' }}>{s.caption}</figcaption>}
+          {s.caption && <figcaption>{s.caption}</figcaption>}
         </figure>
       ))}
     </div>
@@ -342,7 +332,7 @@ function useLoadedGallery(gallery) {
 function ScreenGallery({ items }) {
   return (
     <div>
-      <p style={{ fontSize: '16px', color: 'var(--color-muted)', lineHeight: 1.75, margin: '0 0 1.25rem' }}>
+      <p className="case-intro">
         Screens from the Amigos Translate staff web platform.
       </p>
       <ul className="case-gallery">
@@ -378,17 +368,17 @@ function RecognitionBlock({ award }) {
 function DeliveryTimeline({ stages }) {
   return (
     <div>
-      <p style={{ fontSize: '16px', color: 'var(--color-muted)', lineHeight: 1.75, margin: '0 0 1.5rem', maxWidth: '62ch' }}>
+      <p className="case-intro">
         One person carried the work from the first conversation to the release, switching between analyst, product owner, and developer as each stage needed.
       </p>
       <ol className="case-timeline">
         {stages.map((stage, i) => (
           <li key={stage.stage}>
-            <span className="case-timeline-marker" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span className="case-timeline-marker display-numeral" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <div className="case-timeline-body">
               <h3>{stage.stage}</h3>
               <p>{stage.copy}</p>
-              <ul className="case-timeline-hats" aria-label="Roles involved">
+              <ul className="case-timeline-hats tag-list" aria-label="Roles involved">
                 {stage.hats.map(hat => <li key={hat}>{hat}</li>)}
               </ul>
             </div>
@@ -402,12 +392,26 @@ function DeliveryTimeline({ stages }) {
 function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works", backLabel = "Back to Works", disablePrevNext = false }) {
   const { navigate } = useRouter();
   const project = collection.find(p => p.id === id);
+  const [activeKey, setActiveKey] = React.useState(null);
 
   React.useEffect(() => {
     if (!project) navigate(backTo);
   }, [project]);
 
   const galleryItems = useLoadedGallery(project && project.gallery);
+
+  // Quiet scroll-spy for the desktop contents list (re-runs when the gallery adds a section).
+  React.useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const targets = Array.from(document.querySelectorAll('.case-section'));
+    if (!targets.length) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActiveKey(visible[0].target.id);
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    targets.forEach(t => observer.observe(t));
+    return () => observer.disconnect();
+  }, [project, galleryItems.length]);
 
   if (!project) return null;
 
@@ -422,7 +426,6 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
     .map(key => ({ key, def: sectionDefs[key] }))
     .filter(x => x.def && x.def.has);
   const visibleSections = orderedSections.map(({ key, def }) => ({ key, label: sectionLabel(key, def.label) }));
-
   const scrollTo = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -432,68 +435,57 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
     }
   };
 
-  return (
-    <div style={{ padding: 'clamp(4.5rem, 8vw, 8rem) 1.5rem 8rem' }}>
-      <div style={{ maxWidth: '64rem', margin: '0 auto' }}>
+  const isArticle = project.type === 'article';
 
-        {/* Back */}
+  return (
+    <article className={`case-page${isArticle ? ' case-page--article' : ''}`}>
+      <div className="page-shell">
+
         <FadeIn>
-          <div style={{ marginBottom: '3rem' }}>
-            <NavTo to={backTo} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--color-muted)', textDecoration: 'none', transition: 'color 0.2s' }}
-              onMouseEnter={e => e.currentTarget.style.color = 'var(--color-ink)'}
-              onMouseLeave={e => e.currentTarget.style.color = 'var(--color-muted)'}>
-              <IconArrowLeft size={12} /> {backLabel}
-            </NavTo>
-          </div>
+          <NavTo to={backTo} className="case-back">
+            <IconArrowLeft size={14} /> {backLabel}
+          </NavTo>
         </FadeIn>
 
-        {/* Hero */}
         <FadeIn delay={0.05}>
-          <div style={{ marginBottom: '3.5rem' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
-              <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-label)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{project.year}</span>
+          <header className="case-hero">
+            <p className="case-kicker">
+              <span className="meta-label">{project.year}</span>
               {project.badge && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0.75rem', border: '1px solid var(--gold-40)', backgroundColor: 'var(--gold-5)', whiteSpace: 'nowrap' }}>
-                  <IconTrophy size={9} style={{ color: 'var(--color-gold)' }} />
-                  <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-gold)' }}>{project.badge}</span>
-                </div>
+                <span className="case-badge">
+                  <IconTrophy size={14} />
+                  <span>{project.badge}</span>
+                </span>
               )}
-            </div>
-            <h1 className="project-hero-title" style={{ fontFamily: 'var(--font-display)', fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.03em', overflowWrap: 'normal', wordBreak: 'normal', color: 'var(--color-ink)', margin: '0 0 1.5rem' }}>{project.title}</h1>
-            <p className="project-hero-desc" style={{ fontSize: 'clamp(15px, 2vw, 18px)', color: 'var(--color-muted)', lineHeight: 1.65, maxWidth: '100%', margin: 0 }}>{project.desc}</p>
+            </p>
+            <h1 className="case-title">{project.title}</h1>
+            <p className="lede case-desc">{project.desc}</p>
             {project.prototypeUrl && (
-              <div style={{ marginTop: '1.5rem' }}>
-                <ExternalProjectLink href={project.prototypeUrl} label="Try the prototype" />
+              <div className="hero-actions case-hero-actions">
+                <ExternalProjectLink href={project.prototypeUrl} label="Try the prototype" primary />
               </div>
             )}
-          </div>
+          </header>
         </FadeIn>
 
-        {/* Article context block, or cover image for projects */}
-        {project.type === 'article' ? (
+        {isArticle ? (
           <FadeIn delay={0.1}>
-            <div style={{ marginBottom: 'clamp(3rem, 8vw, 6rem)' }}>
-              <ArticleContextBlock note={project} />
-            </div>
+            <ArticleContextBlock note={project} />
           </FadeIn>
         ) : (
           <FadeIn delay={0.1}>
-            <div style={{ border: '1px solid var(--color-line)', overflow: 'hidden', marginBottom: 'clamp(3rem, 8vw, 6rem)', background: 'var(--color-surface)' }}>
+            <div className="case-cover card-media">
               <ProjectCoverMedia project={project} />
             </div>
           </FadeIn>
         )}
 
-        {/* Content + TOC */}
-        <div className="detail-layout" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-          {/* TOC sidebar */}
-          <aside className="toc-sidebar" style={{ display: 'none' }}>
-            <div style={{ position: 'sticky', top: '7rem' }}>
-              <p style={{ fontFamily: 'var(--font-outlier)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-label)', margin: '0 0 1rem' }}>Contents</p>
-              {visibleSections.map(({ key, label }) => (
-                <TocLink key={key} label={sectionLabel(key, label)} onClick={() => scrollTo(key)} />
-              ))}
-            </div>
+        <div className="case-layout">
+          <aside className="case-toc" aria-label="Contents">
+            <p className="meta-label case-toc-title">Contents</p>
+            {visibleSections.map(({ key, label }) => (
+              <TocLink key={key} label={sectionLabel(key, label)} active={activeKey === key} onClick={() => scrollTo(key)} />
+            ))}
           </aside>
 
           <MobileToc
@@ -502,8 +494,7 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
             onSelect={scrollTo}
           />
 
-          {/* Main content */}
-          <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '5rem' }}>
+          <div className="case-main">
             {orderedSections.map(({ key, def }) => (
               <CaseSection key={key} id={key} label={sectionLabel(key, def.label)} compact={def.compact} emphasis={def.emphasis}>
                 {def.render()}
@@ -512,25 +503,21 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
           </div>
         </div>
 
-        {/* Prev / Next */}
-        {!disablePrevNext && (
-          <div style={{ marginTop: '5rem', paddingTop: '2.5rem', borderTop: '1px solid var(--color-line)', display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem' }}>
+        {!disablePrevNext && (prev || next) && (
+          <nav className="case-prevnext" aria-label="More case studies">
             {prev ? <PrevNextCard project={prev} dir="prev" /> : <div />}
             {next ? <PrevNextCard project={next} dir="next" /> : <div />}
-          </div>
+          </nav>
         )}
 
       </div>
-    </div>
+    </article>
   );
 }
 
-function TocLink({ label, onClick }) {
-  const [hov, setHov] = React.useState(false);
+function TocLink({ label, onClick, active = false }) {
   return (
-    <button type="button" onClick={onClick}
-      style={{ display: 'block', width: '100%', textAlign: 'left', fontFamily: 'var(--font-outlier)', fontSize: '12.5px', lineHeight: 1.45, color: hov ? 'var(--color-ink)' : 'var(--color-muted)', background: 'none', border: 'none', borderLeft: `2px solid ${hov ? 'var(--color-accent)' : 'transparent'}`, paddingLeft: '0.75rem', paddingTop: '0.25rem', paddingBottom: '0.25rem', cursor: 'pointer', transition: 'color 0.2s, border-color 0.2s', marginBottom: '0.25rem' }}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
+    <button type="button" onClick={onClick} className="case-toc-link" aria-current={active ? 'location' : undefined}>
       {label}
     </button>
   );
@@ -545,54 +532,26 @@ function MobileToc({ sections, getLabel, onSelect }) {
   };
 
   return (
-    <nav className="mobile-toc" aria-label="Page contents">
+    <nav className="case-mobile-toc" aria-label="Page contents">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(value => !value)}
-        style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          padding: '1rem',
-          border: '1px solid var(--color-line)',
-          background: 'var(--color-surface)',
-          color: 'var(--color-ink)',
-          cursor: 'pointer',
-        }}
+        className="case-mobile-toc-toggle"
       >
-        <span style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <IconMenu size={15} />
-          <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.14em' }}>Contents</span>
+        <span className="case-mobile-toc-label">
+          <IconMenu size={16} />
+          <span>Contents</span>
         </span>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '14px', color: 'var(--color-accent)' }}>{open ? '−' : '+'}</span>
+        <span className="case-mobile-toc-sign" aria-hidden="true">{open ? '−' : '+'}</span>
       </button>
 
       {open && (
-        <div style={{ border: '1px solid var(--color-line)', borderTop: 'none', background: 'var(--color-brand)' }}>
+        <div className="case-mobile-toc-list">
           {sections.map(({ key, label }, index) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => selectSection(key)}
-              style={{
-                width: '100%',
-                display: 'grid',
-                gridTemplateColumns: '2rem minmax(0, 1fr)',
-                gap: '0.5rem',
-                padding: '0.75rem 1rem',
-                border: 'none',
-                borderTop: index === 0 ? 'none' : '1px solid var(--color-line)',
-                background: 'transparent',
-                color: 'var(--color-muted)',
-                textAlign: 'left',
-                cursor: 'pointer',
-              }}
-            >
-              <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-accent)' }}>{String(index + 1).padStart(2, '0')}</span>
-              <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '12.5px', lineHeight: 1.5 }}>{getLabel(key, label)}</span>
+            <button key={key} type="button" onClick={() => selectSection(key)}>
+              <span className="meta-label">{String(index + 1).padStart(2, '0')}</span>
+              <span>{getLabel(key, label)}</span>
             </button>
           ))}
         </div>
@@ -607,21 +566,13 @@ function renderInline(text, keyBase) {
   const parts = String(text).split(INLINE_PATTERN).filter(Boolean);
   return parts.map((part, i) => {
     if (part.startsWith('==') && part.endsWith('==')) {
-      return (
-        <mark key={`${keyBase}-${i}`} style={{ background: 'var(--accent-30)', color: 'var(--color-ink)', padding: '0.05em 0.3em', borderRadius: '0.22em' }}>
-          {part.slice(2, -2)}
-        </mark>
-      );
+      return <mark key={`${keyBase}-${i}`} className="case-mark">{part.slice(2, -2)}</mark>;
     }
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={`${keyBase}-${i}`} style={{ color: 'var(--color-ink)', fontWeight: 600 }}>{part.slice(2, -2)}</strong>;
+      return <strong key={`${keyBase}-${i}`}>{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith('__') && part.endsWith('__')) {
-      return (
-        <u key={`${keyBase}-${i}`} style={{ textDecorationLine: 'underline', textUnderlineOffset: '0.2em', textDecorationColor: 'var(--color-accent)', textDecorationThickness: '2px' }}>
-          {part.slice(2, -2)}
-        </u>
-      );
+      return <u key={`${keyBase}-${i}`} className="case-underline">{part.slice(2, -2)}</u>;
     }
     return part;
   });
@@ -629,52 +580,25 @@ function renderInline(text, keyBase) {
 
 function TextBlock({ content, variant }) {
   const items = Array.isArray(content) ? content : [content];
-  const baseStyle = {
-    color: 'var(--color-muted)',
-    fontSize: '16px',
-    lineHeight: 1.75,
-    margin: 0,
-  };
-  const quoteStyle = variant === 'quote'
-    ? { borderTop: '2px solid var(--accent-40)', paddingTop: '1.5rem' }
-    : {};
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className={`case-prose${variant === 'quote' ? ' case-prose--quote' : ''}`}>
       {items.map((item, i) => (
-        <p key={i} style={{ ...baseStyle, ...quoteStyle }}>{renderInline(item, i)}</p>
+        <p key={i}>{renderInline(item, i)}</p>
       ))}
     </div>
   );
 }
 
-function ExternalProjectLink({ href, label }) {
-  const [hov, setHov] = React.useState(false);
+function ExternalProjectLink({ href, label, primary = false }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noreferrer"
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '0.5rem',
-        padding: '0.75rem 1rem',
-        border: `1px solid ${hov ? 'var(--accent-50)' : 'var(--color-line)'}`,
-        background: 'var(--color-surface)',
-        color: hov ? 'var(--color-accent)' : 'var(--color-ink)',
-        textDecoration: 'none',
-        fontFamily: 'var(--font-outlier)',
-        fontSize: '10.5px',
-        textTransform: 'uppercase',
-        letterSpacing: '0.13em',
-        transition: 'background 0.2s, border-color 0.2s, color 0.2s',
-      }}
+      className={`button-link${primary ? ' button-link--primary' : ''}`}
     >
       {label}
-      <IconExternalLink size={12} />
+      <IconExternalLink size={14} />
     </a>
   );
 }
@@ -683,23 +607,18 @@ function PrototypeWalkthrough({ walkthrough, prototypeUrl, projectTitle }) {
   const embedUrl = `https://www.youtube.com/embed/${walkthrough.youtubeId}`;
   return (
     <div>
-      <div style={{ aspectRatio: '16 / 9', border: '1px solid var(--color-line)', background: 'var(--color-surface)', overflow: 'hidden' }}>
+      <div className="case-video card-media">
         <iframe
           title={`${projectTitle} prototype walkthrough`}
           src={embedUrl}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
           loading="lazy"
-          style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
         />
       </div>
-      {walkthrough.description && (
-        <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.7, margin: '1rem 0 0', maxWidth: '42rem' }}>
-          {walkthrough.description}
-        </p>
-      )}
+      {walkthrough.description && <p className="case-intro case-intro--after">{walkthrough.description}</p>}
       {prototypeUrl && (
-        <div style={{ marginTop: '1rem' }}>
+        <div className="case-gap">
           <ExternalProjectLink href={prototypeUrl} label={walkthrough.linkLabel || 'Open prototype'} />
         </div>
       )}
@@ -709,66 +628,36 @@ function PrototypeWalkthrough({ walkthrough, prototypeUrl, projectTitle }) {
 
 function Summary({ summary }) {
   const rows = [
-    { label: 'What it is',  text: summary.what,   accent: 'var(--color-accent)' },
-    { label: 'My role',     text: summary.did,    accent: 'var(--color-accent)' },
-    { label: 'The result',  text: summary.result, accent: 'var(--color-gold)'  },
+    { label: 'What it is',  text: summary.what },
+    { label: 'My role',     text: summary.did },
+    { label: 'The result',  text: summary.result },
   ].filter(r => r.text);
   return (
-    <div style={{ border: '1px solid var(--accent-40)', background: 'var(--color-surface)' }}>
-      {rows.map((row, i) => (
-        <div key={row.label} className="summary-row" style={{
-          display: 'grid', gridTemplateColumns: '8rem 1fr', gap: '1.25rem',
-          padding: '1rem 1.25rem',
-          borderBottom: i < rows.length - 1 ? '1px solid var(--color-line)' : 'none',
-          alignItems: 'baseline',
-        }}>
-          <span style={{
-            fontFamily: 'var(--font-outlier)', fontSize: '10px',
-            textTransform: 'uppercase', letterSpacing: '0.14em',
-            color: row.accent, paddingTop: '4px',
-          }}>{row.label}</span>
-          <p style={{
-            fontFamily: 'var(--font-display)', fontWeight: 500,
-            fontSize: 'clamp(15px, 1.4vw, 17px)', lineHeight: 1.55,
-            color: 'var(--color-ink)', margin: 0,
-          }}>{row.text}</p>
+    <dl className="case-summary">
+      {rows.map(row => (
+        <div key={row.label}>
+          <dt className="meta-label">{row.label}</dt>
+          <dd>{row.text}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 }
 
 function BeforeAfter({ pairs }) {
   const cols = [
-    { label: 'Before', items: pairs.before, accent: 'var(--color-gold)',   tint: 'var(--gold-5)',     symbol: '−' },
-    { label: 'After',  items: pairs.after,  accent: 'var(--color-accent)', tint: 'var(--color-surface)', symbol: '+' },
+    { label: 'Before', items: pairs.before, cls: 'before', symbol: '−' },
+    { label: 'After',  items: pairs.after,  cls: 'after',  symbol: '+' },
   ];
   return (
-    <div style={{
-      display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-      border: '1px solid var(--color-line)', background: 'var(--color-surface)',
-    }}>
-      {cols.map((col, i) => (
-        <div key={col.label} style={{
-          padding: '1.5rem 1.25rem',
-          borderRight: i === 0 ? '1px solid var(--color-line)' : 'none',
-          background: col.tint,
-        }}>
-          <span style={{
-            fontFamily: 'var(--font-outlier)', fontSize: '10px',
-            textTransform: 'uppercase', letterSpacing: '0.14em', color: col.accent,
-          }}>{col.label}</span>
-          <ul style={{ listStyle: 'none', padding: 0, margin: '1rem 0 0',
-            display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <div className="case-ba">
+      {cols.map(col => (
+        <div key={col.label} className={`case-ba-col case-ba-col--${col.cls}`}>
+          <h3 className="case-ba-label">{col.label}</h3>
+          <ul>
             {col.items.map((item, j) => (
-              <li key={j} style={{
-                fontSize: '14.5px', color: i === 0 ? 'var(--color-muted)' : 'var(--color-ink)',
-                lineHeight: 1.6, paddingLeft: '1.25rem', position: 'relative',
-              }}>
-                <span aria-hidden="true" style={{
-                  position: 'absolute', left: 0, top: '1px', color: col.accent,
-                  fontFamily: 'var(--font-outlier)', fontSize: '13px', fontWeight: 600,
-                }}>{col.symbol}</span>
+              <li key={j}>
+                <span aria-hidden="true" className="case-ba-symbol">{col.symbol}</span>
                 {item}
               </li>
             ))}
@@ -781,81 +670,59 @@ function BeforeAfter({ pairs }) {
 
 function MetricStrip({ metrics }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', border: '1px solid var(--gold-30)', background: 'var(--color-surface)' }}>
-      {metrics.map((metric, i) => (
-        <div key={metric.value + metric.label} style={{ position: 'relative', padding: '1.5rem', borderRight: i < metrics.length - 1 ? '1px solid var(--color-line)' : 'none', minHeight: '9rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', overflow: 'hidden' }}>
-          <span aria-hidden="true" style={{ position: 'absolute', top: '-2.2rem', right: '0.75rem', fontFamily: 'var(--font-display)', fontSize: '6.5rem', fontWeight: 600, lineHeight: 1, color: i === 0 ? 'var(--color-gold)' : 'var(--color-accent)', opacity: 0.08 }}>{i + 1}</span>
-          <span style={{ position: 'relative', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'clamp(2.25rem, 5.4vw, 3.45rem)', lineHeight: 0.95, letterSpacing: '-0.03em', color: i === 0 ? 'var(--color-gold)' : 'var(--color-accent)' }}>{metric.value}</span>
-          <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.12em', lineHeight: 1.5, marginTop: '1rem' }}>{metric.label}</span>
-        </div>
+    <ul className="case-metrics">
+      {metrics.map(metric => (
+        <li key={metric.value + metric.label}>
+          <span className="case-metric-value">{metric.value}</span>
+          <span className="case-metric-label">{metric.label}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
 function PullQuote({ quote, supporting, supportingOutside = false }) {
   const supportItems = Array.isArray(supporting) ? supporting : [supporting];
+  const support = (
+    <div className="case-prose case-pullquote-support">
+      {supportItems.map((item, i) => <p key={i}>{renderInline(item, i)}</p>)}
+    </div>
+  );
   return (
     <div>
-      <div style={{ position: 'relative', border: '1px solid var(--accent-40)', background: 'var(--color-surface)', padding: 'clamp(1.5rem, 4vw, 2.5rem)', overflow: 'hidden' }}>
-        <span aria-hidden="true" style={{ position: 'absolute', top: '-1rem', right: '1rem', fontFamily: 'var(--font-display)', fontSize: '7.5rem', lineHeight: 1, color: 'var(--color-accent)', opacity: 0.18 }}>“</span>
-        <p style={{ position: 'relative', fontFamily: 'var(--font-display)', fontWeight: 500, fontSize: 'clamp(1.2rem, 2.6vw, 1.6rem)', lineHeight: 1.42, color: 'var(--color-ink)', margin: 0, maxWidth: '44rem' }}>{quote}</p>
-        {!supportingOutside && (
-          <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '1.5rem', maxWidth: '44rem' }}>
-            {supportItems.map((item, i) => (
-              <p key={i} style={{ fontSize: '15px', color: 'var(--color-muted)', lineHeight: 1.7, margin: 0 }}>{renderInline(item, i)}</p>
-            ))}
-          </div>
-        )}
-      </div>
-      {supportingOutside && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1.5rem', maxWidth: '44rem' }}>
-          {supportItems.map((item, i) => (
-            <p key={i} style={{ fontSize: '16px', color: 'var(--color-muted)', lineHeight: 1.75, margin: 0 }}>{renderInline(item, i)}</p>
-          ))}
-        </div>
-      )}
+      <figure className="case-pullquote">
+        <blockquote><p>{quote}</p></blockquote>
+        {!supportingOutside && support}
+      </figure>
+      {supportingOutside && <div className="case-gap">{support}</div>}
     </div>
   );
 }
 
 function CardGrid({ items }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1rem' }}>
+    <ol className="case-cards">
       {items.map((item, i) => (
-        <div key={i} style={{ position: 'relative', display: 'flex', gap: '1rem', padding: '1.25rem', border: `1px solid ${i % 2 === 0 ? 'var(--accent-30)' : 'var(--gold-30)'}`, background: 'var(--color-surface)', overflow: 'hidden', minHeight: '8rem' }}>
-          <span aria-hidden="true" style={{ position: 'absolute', top: '-0.65rem', left: '0.7rem', color: i % 2 === 0 ? 'var(--color-accent)' : 'var(--color-gold)', fontFamily: 'var(--font-display)', fontSize: '3rem', fontWeight: 600, lineHeight: 1, opacity: 0.48 }}>0{i + 1}</span>
-          <p style={{ position: 'relative', fontSize: '15px', color: 'var(--color-ink)', lineHeight: 1.6, margin: '2rem 0 0' }}>{item}</p>
-        </div>
+        <li key={i}>
+          <span className="display-numeral case-card-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p>{item}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
 function StakeholderNeedTable({ items }) {
   return (
-    <div style={{ borderTop: '1px solid var(--color-line)', borderBottom: '1px solid var(--color-line)' }}>
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'minmax(8rem, 0.28fr) 1fr',
-        gap: '1.25rem',
-        padding: '0 0 0.75rem',
-        borderBottom: '1px solid var(--color-line)',
-      }}>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-label)' }}>Stakeholder</span>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-label)' }}>What they need</span>
+    <div className="case-table case-table--narrow">
+      <div className="case-table-head" aria-hidden="true">
+        <span className="meta-label">Stakeholder</span>
+        <span className="meta-label">What they need</span>
       </div>
-      {items.map((item, i) => (
-        <div key={item.role} style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(8rem, 0.28fr) 1fr',
-          gap: '1.25rem',
-          padding: '1rem 0',
-          borderTop: i === 0 ? 'none' : '1px solid var(--color-line)',
-          alignItems: 'baseline',
-        }}>
-          <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-accent)' }}>{item.role}</span>
-          <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.65, margin: 0 }}>{item.need}</p>
+      {items.map(item => (
+        <div key={item.role} className="case-table-row">
+          <span className="case-table-key">{item.role}</span>
+          <p>{item.need}</p>
         </div>
       ))}
     </div>
@@ -864,21 +731,14 @@ function StakeholderNeedTable({ items }) {
 
 function WorkPhaseList({ phases }) {
   return (
-    <div style={{ borderTop: '1px solid var(--color-line)', borderBottom: '1px solid var(--color-line)' }}>
+    <div className="case-table case-table--narrow">
       {phases.map((item, i) => (
-        <div key={item.phase} className="work-phase-row" style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(9rem, 0.3fr) 1fr',
-          gap: '1.25rem',
-          padding: '1rem 0',
-          borderTop: i === 0 ? 'none' : '1px solid var(--color-line)',
-          alignItems: 'baseline',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
-            <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-accent)' }}>0{i + 1}</span>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '15px', color: 'var(--color-ink)', lineHeight: 1.35 }}>{item.phase}</span>
-          </div>
-          <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.7, margin: 0 }}>{item.detail}</p>
+        <div key={item.phase} className="case-table-row">
+          <span className="case-table-key">
+            <span className="meta-label case-table-num">{String(i + 1).padStart(2, '0')}</span>
+            {item.phase}
+          </span>
+          <p>{item.detail}</p>
         </div>
       ))}
     </div>
@@ -887,28 +747,15 @@ function WorkPhaseList({ phases }) {
 
 function ConceptTranslationTable({ items }) {
   return (
-    <div style={{ borderTop: '1px solid var(--color-line)', borderBottom: '1px solid var(--color-line)' }}>
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'minmax(12rem, 0.38fr) 1fr',
-        gap: '1.25rem',
-        padding: '0 0 0.75rem',
-        borderBottom: '1px solid var(--color-line)',
-      }}>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-label)' }}>Workflow concept</span>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--color-label)' }}>Architecture shape</span>
+    <div className="case-table case-table--wide">
+      <div className="case-table-head" aria-hidden="true">
+        <span className="meta-label">Workflow concept</span>
+        <span className="meta-label">Architecture shape</span>
       </div>
-      {items.map((item, i) => (
-        <div key={item.concept} style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(12rem, 0.38fr) 1fr',
-          gap: '1.25rem',
-          padding: '1rem 0',
-          borderTop: i === 0 ? 'none' : '1px solid var(--color-line)',
-          alignItems: 'baseline',
-        }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '15px', color: 'var(--color-ink)', lineHeight: 1.45, margin: 0 }}>{item.concept}</p>
-          <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.65, margin: 0 }}>{item.architecture}</p>
+      {items.map(item => (
+        <div key={item.concept} className="case-table-row">
+          <span className="case-table-key">{item.concept}</span>
+          <p>{item.architecture}</p>
         </div>
       ))}
     </div>
@@ -918,79 +765,78 @@ function ConceptTranslationTable({ items }) {
 function BuildNotesList({ notes }) {
   return (
     <div>
-      <p style={{ fontSize: '16px', color: 'var(--color-muted)', lineHeight: 1.75, margin: '0 0 1.25rem' }}>
+      <p className="case-intro">
         Deeper notes on the product decisions, architecture, and delivery workflow behind SabaiHub.
       </p>
-      <div style={{ border: '1px solid var(--color-line)', background: 'var(--color-surface)' }}>
-        {notes.map((note, i) => (
-          <NavTo key={note.id} to={`/writing/${note.id}`}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', padding: '1rem', borderTop: i === 0 ? 'none' : '1px solid var(--color-line)', textDecoration: 'none' }}>
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '15.5px', color: 'var(--color-ink)', lineHeight: 1.4 }}>{note.title}</span>
-            <IconArrowUpRight size={13} style={{ color: 'var(--color-accent)', flexShrink: 0 }} />
-          </NavTo>
+      <ul className="index-list build-notes-list">
+        {notes.map(note => (
+          <li key={note.id}>
+            <NavTo to={`/writing/${note.id}`} className="build-note-link">
+              <span className="build-note-title">{note.title}</span>
+              <IconArrowUpRight size={18} className="build-note-arrow" />
+            </NavTo>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
 
 function TagList({ items }) {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-      {items.map(item => (
-        <span key={item} style={{ padding: '0.5rem 0.75rem', border: '1px solid var(--color-line)', fontFamily: 'var(--font-outlier)', fontSize: '11px', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{item}</span>
-      ))}
-    </div>
+    <ul className="tag-list case-tags">
+      {items.map(item => <li key={item}>{item}</li>)}
+    </ul>
   );
 }
 
 function TechStackList({ tools }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(132px, 1fr))', gap: '0.75rem' }}>
+    <ul className="case-tools">
       {tools.map(tool => {
         const icon = TECH_STACK_ICONS[tool];
         return (
-          <div key={tool} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', border: '1px solid var(--accent-30)', background: 'var(--color-surface)' }}>
-            <div style={{ width: '28px', height: '28px', border: '1px solid var(--color-line)', background: 'var(--color-paper)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <li key={tool}>
+            <span className="case-tool-icon">
               {icon ? (
-                <img src={icon.url} alt="" width="17" height="17" style={{ objectFit: 'contain', display: 'block' }} referrerPolicy="no-referrer" />
+                <img src={icon.url} alt="" width="20" height="20" referrerPolicy="no-referrer" />
               ) : (
-                <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-label)' }}>{tool.slice(0, 2).toUpperCase()}</span>
+                <span className="meta-label">{tool.slice(0, 2)}</span>
               )}
-            </div>
-            <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '11px', color: 'var(--color-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', lineHeight: 1.3 }}>{tool}</span>
-          </div>
+            </span>
+            <span className="case-tool-name">{tool}</span>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
 
 function NumberedList({ items }) {
   return (
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <ol className="case-numbered">
       {items.map((item, i) => (
-        <li key={i} style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
-          <span style={{ width: '20px', height: '20px', borderRadius: '50%', border: '1px solid var(--color-line)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-muted)', flexShrink: 0, marginTop: '0.25rem' }}>{i + 1}</span>
-          <p style={{ fontSize: '15px', color: 'var(--color-muted)', lineHeight: 1.7, margin: 0 }}>{item}</p>
+        <li key={i}>
+          <span className="display-numeral case-numbered-num" aria-hidden="true">{i + 1}</span>
+          <p>{item}</p>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
 function ChallengeApproachGrid({ pairs }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className="case-pairs">
       {pairs.map((pair, i) => (
-        <div key={i} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', border: '1px solid var(--color-line)', background: 'var(--color-surface)' }}>
-          <div style={{ padding: '1.25rem', borderRight: '1px solid var(--color-line)', background: 'var(--color-surface)' }}>
-            <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-gold)', textTransform: 'uppercase', letterSpacing: '0.14em' }}>Challenge 0{i + 1}</span>
-            <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.7, margin: '0.75rem 0 0' }}>{pair.challenge}</p>
+        <div key={i} className="case-pair">
+          <div className="case-pair-challenge">
+            <h3 className="meta-label">Challenge {String(i + 1).padStart(2, '0')}</h3>
+            <p>{pair.challenge}</p>
           </div>
-          <div style={{ position: 'relative', padding: '1.25rem' }}>
-            <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', color: 'var(--color-accent)', textTransform: 'uppercase', letterSpacing: '0.14em' }}>Approach</span>
-            <p style={{ fontSize: '15.5px', color: 'var(--color-ink)', lineHeight: 1.7, margin: '0.75rem 0 0' }}>{pair.approach}</p>
+          <div className="case-pair-approach">
+            <h3 className="meta-label">Approach</h3>
+            <p>{pair.approach}</p>
           </div>
         </div>
       ))}
@@ -1000,36 +846,19 @@ function ChallengeApproachGrid({ pairs }) {
 
 function LineList({ items }) {
   return (
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {items.map((item, i) => (
-        <li key={i} style={{ borderTop: '1px solid var(--color-line)', paddingTop: '1rem', paddingBottom: '0.25rem' }}>
-          <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.7, margin: 0 }}>{item}</p>
-        </li>
-      ))}
+    <ul className="case-lines">
+      {items.map((item, i) => <li key={i}><p>{item}</p></li>)}
     </ul>
   );
 }
 
 function OutcomeList({ items, layout = 'grid' }) {
-  if (layout === 'horizontal') {
-    return (
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        {items.map((item, i) => (
-          <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '1rem', border: '1px solid var(--accent-30)', background: 'var(--color-surface)' }}>
-            <span aria-hidden="true" style={{ color: i === 0 ? 'var(--color-gold)' : 'var(--color-accent)', marginTop: '0.25rem', flexShrink: 0, fontSize: '15px' }}>•</span>
-            <p style={{ fontSize: '15.5px', color: 'var(--color-ink)', lineHeight: 1.65, margin: 0 }}>{item}</p>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
   return (
-    <ul style={{ listStyle: 'none', padding: '1.5rem', margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem', border: '1px solid var(--gold-30)', background: 'var(--color-surface)' }}>
+    <ul className={`case-outcomes${layout === 'horizontal' ? ' case-outcomes--list' : ''}`}>
       {items.map((item, i) => (
-        <li key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', padding: '0.75rem', border: `1px solid ${i === 0 ? 'var(--gold-40)' : 'var(--accent-30)'}`, background: 'var(--brand-60)' }}>
-          <span aria-hidden="true" style={{ color: i === 0 ? 'var(--color-gold)' : 'var(--color-accent)', marginTop: '0.25rem', flexShrink: 0, fontSize: '18px' }}>•</span>
-          <p style={{ fontSize: '15.5px', color: 'var(--color-ink)', lineHeight: 1.65, margin: 0 }}>{item}</p>
+        <li key={i}>
+          <span aria-hidden="true" className="case-outcome-mark" />
+          <p>{item}</p>
         </li>
       ))}
     </ul>
@@ -1037,30 +866,31 @@ function OutcomeList({ items, layout = 'grid' }) {
 }
 
 function SectionDivider() {
-  return (
-    <div aria-hidden="true" style={{ width: '4rem', height: '1px', background: 'var(--accent-30)', marginTop: '-2rem', marginBottom: '-2rem' }} />
-  );
+  return <div aria-hidden="true" className="rule-thin" />;
 }
 
 function CaseSection({ id, label, children, compact = false, emphasis = false }) {
   return (
-    <section id={id} style={{ scrollMarginTop: '7rem', padding: emphasis ? '0.25rem 0' : 0 }} aria-labelledby={`${id}-heading`}>
-      <h2 id={`${id}-heading`} style={{ marginBottom: 'var(--space-lg)' }}>{label}</h2>
-      <div style={{ marginTop: compact ? '-0.25rem' : 0 }}>{children}</div>
+    <section id={id} className={`case-section${emphasis ? ' case-section--emphasis' : ''}${compact ? ' case-section--compact' : ''}`} aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`}>{label}</h2>
+      <div className="case-section-body">{children}</div>
     </section>
   );
 }
 
 function PrevNextCard({ project, dir }) {
-  const [hov, setHov] = React.useState(false);
+  const cover = project.image || (project.video && project.video.poster) || null;
   return (
-    <NavTo to={`/works/${project.id}`}
-      style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '1.5rem', border: `1px solid ${hov ? 'var(--accent-50)' : 'var(--color-line)'}`, textDecoration: 'none', transition: 'border-color 0.2s', textAlign: dir === 'next' ? 'right' : 'left' }}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}>
-      <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--color-label)', display: 'flex', alignItems: 'center', gap: '0.5rem', justifyContent: dir === 'next' ? 'flex-end' : 'flex-start' }}>
-        {dir === 'prev' ? <><IconArrowLeft size={10} /> Previous</> : <>Next <IconArrowUpRight size={10} /></>}
+    <NavTo to={`/works/${project.id}`} className={`case-pn case-pn--${dir}`}>
+      {cover && (
+        <span className="case-pn-media card-media">
+          <img src={cover} alt="" loading="lazy" referrerPolicy="no-referrer" />
+        </span>
+      )}
+      <span className="meta-label case-pn-dir">
+        {dir === 'prev' ? <><IconArrowLeft size={12} /> Previous</> : <>Next <IconArrowUpRight size={12} /></>}
       </span>
-      <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '15px', color: hov ? 'var(--color-accent)' : 'var(--color-ink)', transition: 'color 0.2s', margin: 0 }}>{project.title}</p>
+      <span className="case-pn-title">{project.title}</span>
     </NavTo>
   );
 }
@@ -1084,36 +914,33 @@ function ArticleContextBlock({ note }) {
   const domain = note.domain || ARTICLE_DOMAINS[note.parentId] || null;
   const skills = articleSkills(note);
 
-  const labelStyle = { fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.13em', color: 'var(--color-label)', paddingTop: '0.25rem' };
-  const chipStyle = { padding: '0.25rem 0.5rem', border: '1px solid var(--color-line)', fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-label)' };
-
   const rows = [
     parent && { label: 'Project', node: (
-      <NavTo to={projectRoute} style={{ color: 'var(--color-accent)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '14px' }}>
-        {parent.title} <IconArrowUpRight size={11} />
+      <NavTo to={projectRoute} className="case-context-link">
+        {parent.title} <IconArrowUpRight size={14} />
       </NavTo>
     ) },
-    { label: 'Role', node: <span style={{ fontSize: '14px', color: 'var(--color-ink)' }}>{role}</span> },
-    domain && { label: 'Domain', node: <span style={{ fontSize: '14px', color: 'var(--color-ink)' }}>{domain}</span> },
+    { label: 'Role', node: <span>{role}</span> },
+    domain && { label: 'Domain', node: <span>{domain}</span> },
     skills.length > 0 && { label: 'Skills', node: (
-      <span style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-        {skills.map(s => <span key={s} style={chipStyle}>{s}</span>)}
+      <span className="tag-list">
+        {skills.map(s => <span key={s}>{s}</span>)}
       </span>
     ) },
   ].filter(Boolean);
 
   return (
-    <div style={{ border: '1px solid var(--color-line)', background: 'var(--color-surface)', borderRadius: '6px', padding: '1.25rem' }}>
-      <h2 style={{ marginBottom: 'var(--space-md)' }}>Context</h2>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <section className="case-context" aria-labelledby="article-context-heading">
+      <h2 id="article-context-heading" className="case-context-title">Context</h2>
+      <dl className="case-context-list">
         {rows.map(r => (
-          <div key={r.label} style={{ display: 'grid', gridTemplateColumns: '5.5rem 1fr', gap: '1rem', alignItems: 'baseline' }}>
-            <span style={labelStyle}>{r.label}</span>
-            <div style={{ minWidth: 0 }}>{r.node}</div>
+          <div key={r.label}>
+            <dt className="meta-label">{r.label}</dt>
+            <dd>{r.node}</dd>
           </div>
         ))}
-      </div>
-    </div>
+      </dl>
+    </section>
   );
 }
 
@@ -1148,56 +975,52 @@ function WritingPage() {
   const groups = groupWritingByProject();
   const total = (window.BUILD_NOTES || []).length;
   return (
-    <section style={{ padding: 'clamp(5rem, 9vw, 9rem) 1.5rem 6rem', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '64rem', margin: '0 auto' }}>
+    <section className="content-section writing-page">
+      <div className="page-shell">
         <FadeIn>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem', marginBottom: '3rem', borderBottom: '1px solid var(--color-line)', paddingBottom: '2rem' }}>
+          <header className="writing-head">
             <div>
-              <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'clamp(1.75rem, 4vw, 2.5rem)', letterSpacing: '-0.02em', color: 'var(--color-ink)', margin: '0 0 0.75rem' }}>Writing</h1>
-              <p style={{ fontSize: '15.5px', color: 'var(--color-muted)', lineHeight: 1.7, margin: 0, maxWidth: '42rem' }}>
-                Write-ups on discovery, requirements, and delivery, grouped by the work they came from. Pick a group to read its pieces.
-              </p>
+              <h1>Writing</h1>
+              <p className="lede">Write-ups on discovery, requirements, and delivery, grouped by the work they came from. Pick a group to read its pieces.</p>
             </div>
-            <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '11px', color: 'var(--color-label)', whiteSpace: 'nowrap' }}>{total} pieces</span>
-          </div>
+            <span className="meta-label">{total} pieces</span>
+          </header>
         </FadeIn>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 22rem), 1fr))', gap: '1.25rem' }}>
+        <ul className="index-list writing-hub">
           {groups.map((group, i) => (
-            <FadeInView key={group.id} delay={i * 0.06}>
-              <WritingHubCard group={group} />
-            </FadeInView>
+            <li key={group.id}>
+              <FadeInView delay={i * 0.06}>
+                <WritingHubCard group={group} />
+              </FadeInView>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
 }
 
 function WritingHubCard({ group }) {
-  const [hov, setHov] = React.useState(false);
   const project = (window.PROJECTS || []).find(p => p.id === group.id);
   const name = project ? project.title : 'BA Practice';
   const tagline = ARTICLE_DOMAINS[group.id] || null;
   const count = group.notes.length;
+  const label = `${count} ${count === 1 ? 'piece' : 'pieces'}`;
   const themes = [...new Set(group.notes.flatMap(articleSkills))].slice(0, 6);
   return (
-    <NavTo to={`/writing/${group.id}`}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{ display: 'flex', flexDirection: 'column', height: '100%', border: `1px solid ${hov ? 'var(--accent-50)' : 'var(--color-line)'}`, background: 'var(--color-surface)', borderRadius: '8px', padding: '1.5rem 1.75rem', textDecoration: 'none', transition: 'border-color 0.2s' }}>
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem', marginBottom: '0.5rem' }}>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1.4rem', letterSpacing: '-0.01em', color: hov ? 'var(--color-accent)' : 'var(--color-ink)', transition: 'color 0.2s', margin: 0 }}>{name}</h2>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--color-label)', whiteSpace: 'nowrap' }}>{count} {count === 1 ? 'piece' : 'pieces'}</span>
+    <NavTo to={`/writing/${group.id}`} className="writing-hub-link">
+      <div className="writing-hub-main">
+        <h2 className="build-note-title">{name}</h2>
+        {tagline && <p className="writing-hub-tagline">{tagline}</p>}
+        {themes.length > 0 && (
+          <div className="tag-list" aria-label={`${name} themes`}>
+            {themes.map(t => <span key={t}>{t}</span>)}
+          </div>
+        )}
       </div>
-      {tagline && <p style={{ fontSize: '13.5px', color: 'var(--color-muted)', margin: '0 0 1.25rem' }}>{tagline}</p>}
-      {themes.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
-          {themes.map(t => (
-            <span key={t} style={{ padding: '0.25rem 0.5rem', border: '1px solid var(--color-line)', fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-label)' }}>{t}</span>
-          ))}
-        </div>
-      )}
-      <span style={{ marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-outlier)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.13em', color: hov ? 'var(--color-accent)' : 'var(--color-muted)', transition: 'color 0.2s' }}>
-        Read {count} {count === 1 ? 'piece' : 'pieces'} <IconArrowUpRight size={12} />
+      <span className="writing-hub-cta">
+        <span className="meta-label">{label}</span>
+        <span className="writing-hub-read">Read {label} <IconArrowUpRight size={14} /></span>
       </span>
     </NavTo>
   );
@@ -1208,14 +1031,12 @@ function WritingProjectListPage({ projectId, navigate }) {
   React.useEffect(() => { if (!group) navigate('/writing'); }, [group]);
   if (!group) return null;
   return (
-    <section style={{ padding: 'clamp(4.5rem, 8vw, 8rem) 1.5rem 6rem', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '64rem', margin: '0 auto' }}>
+    <section className="content-section writing-page">
+      <div className="page-shell">
         <FadeIn>
-          <div style={{ marginBottom: '2.5rem' }}>
-            <NavTo to="/writing" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.15em', color: 'var(--color-muted)', textDecoration: 'none' }}>
-              <IconArrowLeft size={12} /> Back to Writing
-            </NavTo>
-          </div>
+          <NavTo to="/writing" className="writing-back">
+            <IconArrowLeft size={14} /> Back to Writing
+          </NavTo>
         </FadeIn>
         <FadeInView><WritingProjectSection group={group} /></FadeInView>
       </div>
@@ -1229,44 +1050,38 @@ function WritingProjectSection({ group }) {
   const tagline = ARTICLE_DOMAINS[group.id] || null;
   const count = group.notes.length;
   return (
-    <div style={{ marginBottom: 'clamp(3rem, 6vw, 4.5rem)' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '1.5rem', borderBottom: '1px solid var(--color-line)', paddingBottom: '1rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+    <div className="writing-group">
+      <header className="writing-group-head">
         <div>
           <h1>{name}</h1>
-          {tagline && <p style={{ fontSize: '13px', color: 'var(--color-muted)', margin: '0.5rem 0 0' }}>{tagline}</p>}
+          {tagline && <p className="writing-group-tagline">{tagline}</p>}
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexShrink: 0 }}>
-          <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-label)' }}>{count} {count === 1 ? 'piece' : 'pieces'}</span>
+        <div className="writing-group-meta">
+          <span className="meta-label">{count} {count === 1 ? 'piece' : 'pieces'}</span>
           {project && (
-            <NavTo to={`/works/${project.id}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', fontFamily: 'var(--font-outlier)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--color-accent)', textDecoration: 'none' }}>
-              View project <IconArrowUpRight size={11} />
+            <NavTo to={`/works/${project.id}`} className="text-link writing-group-link">
+              View project <IconArrowUpRight size={14} />
             </NavTo>
           )}
         </div>
-      </div>
-      {group.notes.map(note => <WritingRow key={note.id} note={note} />)}
+      </header>
+      <ul className="index-list writing-list">
+        {group.notes.map(note => <li key={note.id}><WritingRow note={note} /></li>)}
+      </ul>
     </div>
   );
 }
 
 function WritingRow({ note }) {
-  const [hov, setHov] = React.useState(false);
   const skills = articleSkills(note);
   const readTime = estimateReadTime(note);
   const meta = [readTime, ...skills.slice(0, 3)].join('  ·  ');
   return (
-    <NavTo to={`/writing/${note.id}`}
-      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
-      style={{ display: 'flex', alignItems: 'flex-start', gap: '1.25rem', padding: '1.5rem 0', borderBottom: '1px solid var(--color-line)', textDecoration: 'none' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem', marginBottom: '0.5rem' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '1.1rem', letterSpacing: '-0.01em', color: hov ? 'var(--color-accent)' : 'var(--color-ink)', transition: 'color 0.2s', margin: 0 }}>{note.title}</h2>
-          <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '10.5px', color: 'var(--color-label)', flexShrink: 0 }}>{note.year}</span>
-        </div>
-        <p style={{ fontSize: '14px', color: 'var(--color-muted)', lineHeight: 1.6, margin: '0 0 0.5rem', maxWidth: '46rem' }}>{note.desc}</p>
-        <span style={{ fontFamily: 'var(--font-outlier)', fontSize: '9.5px', textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--color-label)' }}>{meta}</span>
-      </div>
-      <IconArrowUpRight size={14} style={{ color: hov ? 'var(--color-accent)' : 'var(--color-label)', flexShrink: 0, marginTop: '4px', transition: 'color 0.2s' }} />
+    <NavTo to={`/writing/${note.id}`} className="build-note-link writing-row">
+      <h2 className="build-note-title">{note.title}</h2>
+      <p className="build-note-desc">{note.desc}</p>
+      <span className="meta-label writing-row-meta">{[note.year, meta].filter(Boolean).join('  ·  ')}</span>
+      <span className="build-note-arrow" aria-hidden="true"><IconArrowUpRight size={22} /></span>
     </NavTo>
   );
 }

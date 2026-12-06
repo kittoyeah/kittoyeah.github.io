@@ -249,9 +249,9 @@ function NotFoundPage({ onBack }) {
     <section style={{ padding: 'clamp(8rem, 14vw, 12rem) 1.5rem 6rem', minHeight: '70vh' }}>
       <div style={{ maxWidth: '64rem', margin: '0 auto' }}>
         <span className="mono-label" style={{ display: 'block', marginBottom: '1rem' }}>404</span>
-        <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: 'clamp(2rem, 5vw, 4rem)', color: 'var(--color-ink)', margin: '0 0 1rem' }}>Page not found</h1>
+        <h1 style={{ margin: '0 0 1rem' }}>Page not found</h1>
         <p style={{ color: 'var(--color-muted)', lineHeight: 1.7, margin: '0 0 2rem' }}>This portfolio page does not exist or has moved.</p>
-        <button type="button" onClick={onBack} style={{ padding: '0.8rem 1rem', border: '1px solid var(--accent-50)', background: 'var(--accent-30)', color: 'var(--color-ink)', fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.12em', cursor: 'pointer' }}>
+        <button type="button" onClick={onBack} className="button-link button-link--primary">
           Back home
         </button>
       </div>

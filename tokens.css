@@ -1,55 +1,61 @@
-/* Hallmark · genre: modern-minimal · tone: restrained technical · anchor: cobalt · macrostructure: Split Studio / Portfolio Grid / Index-First / Narrative Workflow · design-system: design.md */
+/* Editorial warm · terracotta on warm paper · Fraunces + Instrument Sans · see design.md */
 :root {
-  --color-paper: oklch(97.5% 0.006 250);
-  --color-paper-2: oklch(94.5% 0.008 250);
-  --color-paper-3: oklch(91% 0.01 250);
-  --color-ink: oklch(19% 0.018 258);
-  --color-ink-2: oklch(30% 0.016 257);
-  --color-rule: oklch(82% 0.009 252);
-  --color-rule-2: oklch(68% 0.012 254);
-  --color-muted: oklch(43% 0.014 256);
-  --color-neutral: oklch(34% 0.014 256);
-  --color-accent: oklch(50% 0.18 256);
-  --color-accent-ink: oklch(98% 0.006 250);
-  --color-focus: oklch(48% 0.2 256);
+  --color-paper: oklch(97% 0.012 85);
+  --color-paper-2: oklch(94% 0.019 84);
+  --color-paper-3: oklch(90% 0.025 82);
+  --color-ink: oklch(21% 0.015 60);
+  --color-ink-2: oklch(32% 0.016 60);
+  --color-rule: oklch(86% 0.02 80);
+  --color-rule-2: oklch(72% 0.022 75);
+  --color-muted: oklch(44% 0.016 65);
+  --color-neutral: oklch(34% 0.016 62);
+  --color-accent: oklch(52% 0.15 40);
+  --color-accent-ink: oklch(98% 0.01 85);
+  --color-accent-soft: oklch(92% 0.04 50);
+  --color-focus: oklch(48% 0.16 40);
   --color-proof: oklch(48% 0.1 78);
-  --color-error: oklch(52% 0.2 25);
-  --color-success: oklch(46% 0.14 150);
-  --color-backdrop: oklch(14% 0.014 258 / 0.58);
-  --color-nav-backdrop: oklch(97.5% 0.006 250 / 0.92);
+  --color-error: oklch(50% 0.19 25);
+  --color-success: oklch(46% 0.12 150);
+  --color-block: oklch(43% 0.13 38);
+  --color-block-ink: oklch(97% 0.014 85);
+  --color-block-muted: oklch(90% 0.035 70);
+  --color-block-proof: oklch(86% 0.1 82);
+  --color-backdrop: oklch(18% 0.012 60 / 0.55);
+  --color-nav-backdrop: oklch(97% 0.012 85 / 0.92);
 
   --color-brand: var(--color-paper);
   --color-surface: var(--color-paper-2);
   --color-line: var(--color-rule);
   --color-label: var(--color-muted);
   --color-gold: var(--color-proof);
-  --brand-85: oklch(97.5% 0.006 250 / 0.85);
-  --brand-60: oklch(19% 0.018 258 / 0.6);
-  --brand-90: oklch(97.5% 0.006 250 / 0.9);
-  --accent-30: oklch(50% 0.18 256 / 0.3);
-  --accent-40: oklch(50% 0.18 256 / 0.4);
-  --accent-50: oklch(50% 0.18 256 / 0.5);
-  --accent-60: oklch(50% 0.18 256 / 0.6);
+  --brand-85: oklch(97% 0.012 85 / 0.85);
+  --brand-60: oklch(21% 0.015 60 / 0.6);
+  --brand-90: oklch(97% 0.012 85 / 0.9);
+  --accent-30: oklch(52% 0.15 40 / 0.3);
+  --accent-40: oklch(52% 0.15 40 / 0.4);
+  --accent-50: oklch(52% 0.15 40 / 0.5);
+  --accent-60: oklch(52% 0.15 40 / 0.6);
   --gold-5: oklch(48% 0.1 78 / 0.08);
   --gold-30: oklch(48% 0.1 78 / 0.3);
   --gold-40: oklch(48% 0.1 78 / 0.4);
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --font-meta: "JetBrains Mono", ui-monospace, monospace;
   --font-mono: var(--font-meta);
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-md: 1.25rem;
-  --text-lg: 1.5625rem;
-  --text-xl: 1.9531rem;
-  --text-2xl: 2.4414rem;
-  --text-3xl: 3.0518rem;
-  --text-display-s: clamp(2rem, 5vw, 3.75rem);
-  --text-display: clamp(2.4rem, 6vw, 5rem);
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.375rem;
+  --text-lg: 1.75rem;
+  --text-xl: 2.375rem;
+  --text-2xl: 3.25rem;
+  --text-3xl: 4.25rem;
+  --text-display-s: clamp(2.25rem, 6vw, 4.5rem);
+  --text-display: clamp(3rem, 8.2vw, 7.25rem);
+  --measure: 65ch;
 
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
@@ -57,10 +63,10 @@
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2rem;
-  --space-xl: 3rem;
-  --space-2xl: 4.5rem;
-  --space-3xl: 7rem;
-  --space-4xl: 10rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 5.5rem;
+  --space-3xl: 8rem;
+  --space-4xl: 11rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -71,10 +77,11 @@
 
   --rule-hair: 1px;
   --rule-fine: 2px;
-  --radius-card: 10px;
+  --rule-thick: 4px;
+  --radius-card: 6px;
   --radius-pill: 999px;
-  --radius-input: 6px;
-  --shadow-card: 0 1px 2px oklch(19% 0.018 258 / 0.05);
+  --radius-input: 4px;
+  --shadow-card: 0 1px 2px oklch(21% 0.015 60 / 0.05);
 
   --z-base: 1;
   --z-raised: 10;
@@ -86,38 +93,43 @@
 }
 
 html[data-theme="dark"] {
-  --color-paper: oklch(15% 0.012 258);
-  --color-paper-2: oklch(19% 0.014 258);
-  --color-paper-3: oklch(23% 0.015 258);
-  --color-ink: oklch(94% 0.007 250);
-  --color-ink-2: oklch(82% 0.009 252);
-  --color-rule: oklch(32% 0.014 258);
-  --color-rule-2: oklch(45% 0.014 258);
-  --color-muted: oklch(72% 0.009 252);
-  --color-neutral: oklch(80% 0.008 252);
-  --color-accent: oklch(70% 0.16 256);
-  --color-accent-ink: oklch(15% 0.012 258);
-  --color-focus: oklch(76% 0.15 256);
-  --color-proof: oklch(74% 0.1 78);
+  --color-paper: oklch(17% 0.01 60);
+  --color-paper-2: oklch(21% 0.012 60);
+  --color-paper-3: oklch(26% 0.014 60);
+  --color-ink: oklch(94% 0.016 85);
+  --color-ink-2: oklch(84% 0.016 82);
+  --color-rule: oklch(32% 0.014 60);
+  --color-rule-2: oklch(48% 0.016 62);
+  --color-muted: oklch(73% 0.016 78);
+  --color-neutral: oklch(80% 0.014 80);
+  --color-accent: oklch(72% 0.14 45);
+  --color-accent-ink: oklch(17% 0.01 60);
+  --color-accent-soft: oklch(28% 0.04 45);
+  --color-focus: oklch(78% 0.13 50);
+  --color-proof: oklch(76% 0.1 80);
   --color-error: oklch(72% 0.16 25);
   --color-success: oklch(72% 0.12 150);
-  --color-backdrop: oklch(8% 0.01 258 / 0.72);
-  --color-nav-backdrop: oklch(15% 0.012 258 / 0.9);
+  --color-block: oklch(30% 0.07 40);
+  --color-block-ink: oklch(95% 0.018 85);
+  --color-block-muted: oklch(86% 0.03 75);
+  --color-block-proof: oklch(84% 0.1 82);
+  --color-backdrop: oklch(8% 0.01 60 / 0.72);
+  --color-nav-backdrop: oklch(17% 0.01 60 / 0.9);
 
   --color-brand: var(--color-paper);
   --color-surface: var(--color-paper-2);
   --color-line: var(--color-rule);
   --color-label: var(--color-muted);
   --color-gold: var(--color-proof);
-  --brand-85: oklch(15% 0.012 258 / 0.85);
-  --brand-60: oklch(15% 0.012 258 / 0.6);
-  --brand-90: oklch(15% 0.012 258 / 0.9);
-  --accent-30: oklch(70% 0.16 256 / 0.3);
-  --accent-40: oklch(70% 0.16 256 / 0.4);
-  --accent-50: oklch(70% 0.16 256 / 0.5);
-  --accent-60: oklch(70% 0.16 256 / 0.6);
-  --gold-5: oklch(74% 0.1 78 / 0.08);
-  --gold-30: oklch(74% 0.1 78 / 0.3);
-  --gold-40: oklch(74% 0.1 78 / 0.4);
-  --shadow-card: 0 1px 2px oklch(7% 0.01 258 / 0.28);
+  --brand-85: oklch(17% 0.01 60 / 0.85);
+  --brand-60: oklch(17% 0.01 60 / 0.6);
+  --brand-90: oklch(17% 0.01 60 / 0.9);
+  --accent-30: oklch(72% 0.14 45 / 0.3);
+  --accent-40: oklch(72% 0.14 45 / 0.4);
+  --accent-50: oklch(72% 0.14 45 / 0.5);
+  --accent-60: oklch(72% 0.14 45 / 0.6);
+  --gold-5: oklch(76% 0.1 80 / 0.08);
+  --gold-30: oklch(76% 0.1 80 / 0.3);
+  --gold-40: oklch(76% 0.1 80 / 0.4);
+  --shadow-card: 0 1px 2px oklch(5% 0.01 60 / 0.28);
 }
