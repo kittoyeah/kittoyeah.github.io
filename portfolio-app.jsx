@@ -28,6 +28,14 @@ function pageSeo(path) {
       type: 'profile',
     };
   }
+  if (path === '/services' || path === '/services/') {
+    return {
+      ...DEFAULT_SEO,
+      path,
+      title: 'Services | Chris Kittichod, Product Engineer in Hobart',
+      description: 'Chris Kittichod helps Tasmanian businesses plan and build software: discovery with Design Thinking, system planning, and web and mobile builds.',
+    };
+  }
   if (path === '/works') {
     return {
       ...DEFAULT_SEO,
@@ -198,6 +206,8 @@ function AppInner() {
     page = <HomePage />;
   } else if (path === '/about') {
     page = <AboutPage />;
+  } else if (path === '/services' || path === '/services/') {
+    page = <ServicesPage />;
   } else if (path === '/works' || path === '/works/') {
     page = <WorksPage />;
   } else if (path === '/writing' || path === '/writing/') {

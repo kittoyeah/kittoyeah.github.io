@@ -390,6 +390,7 @@ function Nav() {
     { label: 'about', to: '/about' },
     { label: 'projects', to: '/works' },
     { label: 'writing', to: '/writing' },
+    { label: 'services', to: '/services' },
   ];
 
   const isActive = (to) => to === '/' ? path === '/' : path.startsWith(to);
@@ -470,6 +471,7 @@ function buildPaletteItems() {
     { id: 'home', title: 'Home', subtitle: 'Software engineer with a business analyst background, building end-to-end systems for Tasmanian businesses', kind: 'Page', route: '/' },
     { id: 'about', title: 'About', subtitle: 'Background, how I work, writing, and contact', kind: 'Page', route: '/about' },
     { id: 'works', title: 'Projects', subtitle: 'Selected projects and case studies', kind: 'Page', route: '/works' },
+    { id: 'services', title: 'Services', subtitle: 'Discover, plan and build software for your business', kind: 'Page', route: '/services' },
   ];
   const projects = (window.PROJECTS || [])
     .filter(p => !p.hidden && p.type !== 'article')

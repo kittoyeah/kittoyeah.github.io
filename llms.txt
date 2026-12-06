@@ -33,6 +33,9 @@ Current focus:
 - [Writing](https://kittoyeah.github.io/writing/): Notes on business
   analysis, product decisions, architecture, delivery, and AI-assisted
   engineering.
+- [Services](https://kittoyeah.github.io/services/): Discovery with Design
+  Thinking, system planning, and web and mobile builds for Tasmanian
+  businesses.
 
 ## Project case studies
 
@@ -69,9 +72,8 @@ engineering, Design Thinking.
 
 ## Availability
 
-- Available for project work with Tasmanian businesses: discovery and
-  scoping, web and mobile builds, and replacing legacy systems and paper
-  processes
+- Available for project work with Tasmanian businesses: discovery,
+  planning and building software
 - Based in Hobart, Tasmania; open to remote
 
 ## Supporting documents

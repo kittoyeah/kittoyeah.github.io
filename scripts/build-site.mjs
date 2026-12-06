@@ -25,6 +25,7 @@ const appFiles = [
   'portfolio-components.jsx',
   'portfolio-home.jsx',
   'portfolio-about.jsx',
+  'portfolio-services.jsx',
   'portfolio-works.jsx',
   'portfolio-app.jsx',
 ];
@@ -337,6 +338,19 @@ async function build() {
         name: 'About Chris Kittichod',
         url: `${SITE_URL}/about/`,
         mainEntity: { '@id': `${SITE_URL}/#person` },
+      },
+    },
+    {
+      path: '/services',
+      title: 'Services | Chris Kittichod, Product Engineer in Hobart',
+      description: 'Chris Kittichod helps Tasmanian businesses plan and build software: discovery with Design Thinking, system planning, and web and mobile builds.',
+      type: 'website',
+      robots: 'index, follow',
+      entity: {
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: 'Services by Chris Kittichod',
+        url: `${SITE_URL}/services/`,
       },
     },
     {

@@ -191,7 +191,7 @@ function AboutPage() {
         <div className="page-shell about-contact-grid">
           <div className="about-contact-copy">
             <h2 id="contact-heading">Let's <em>talk</em>.</h2>
-            <p className="about-contact-lede">I take on projects with Tasmanian businesses: discovery and scoping, web and mobile builds, and replacing legacy systems and paper processes. Tell me what is slowing your team down.</p>
+            <p className="about-contact-lede">I take on projects with Tasmanian businesses: discovery, planning and building software. Tell me what is slowing your team down.</p>
             <div className="contact-links">
               <ContactLink label="Call 0466 962 259" href="tel:0466962259" />
               <ContactLink label="LinkedIn profile" href="https://www.linkedin.com/in/chris-thiraphadungphong-264415162/" external />
