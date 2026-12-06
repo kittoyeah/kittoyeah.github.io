@@ -51,8 +51,8 @@ function ServicesPage() {
           <FadeIn>
             <div className="services-hero-copy">
               <h1 id="services-page-heading">Services</h1>
-              <p className="lede about-lede">I help businesses plan and build software.</p>
-              <p className="services-hero-prose">Bring me in while the problem is still fuzzy and I stay until the software is in use. There are three stages, and each one leads into the next.</p>
+              <p className="lede about-lede">Digital transformation for Tasmanian businesses.</p>
+              <p className="services-hero-prose">I improve business processes to lift productivity and efficiency, and move work off paper, spreadsheets and old systems into software that fits how you run.</p>
             </div>
           </FadeIn>
         </div>
