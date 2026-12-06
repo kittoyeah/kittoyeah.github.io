@@ -165,7 +165,7 @@ function AboutPage() {
         <div className="page-shell about-split">
           <h2 id="education-heading">Education</h2>
           <div className="cv-list cv-list--compact">
-            <ExperienceRow company="University of Tasmania" role="Master of Information Technology and Systems" period="2025–May 2027" desc="Hobart, Tasmania. Studying systems, data, prototyping and AI workflows." />
+            <ExperienceRow logo={<img src="/assets/utas-logo.svg" alt="" width="130" height="27" loading="lazy" />} company="University of Tasmania" role="Master of Information Technology and Systems" period="2025–May 2027" desc="Hobart, Tasmania. Studying systems, data, prototyping and AI workflows." />
             <ExperienceRow company="Thammasat University" role="Bachelor of Political Science, Politics & Government" period="2015–2019" desc="Bangkok, Thailand." />
           </div>
         </div>

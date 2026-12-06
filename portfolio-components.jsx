@@ -307,7 +307,7 @@ function FadeInView({ children, className = '', delay = 0 }) {
 }
 
 // ── ExperienceRow ─────────────────────────────────────────────
-function ExperienceRow({ company, role, period, desc, details = [], tech, current = false }) {
+function ExperienceRow({ company, role, period, desc, details = [], tech, current = false, logo }) {
   return (
     <article className={`cv-row${current ? ' cv-row--current' : ''}`}>
       <p className="cv-period">
@@ -315,6 +315,7 @@ function ExperienceRow({ company, role, period, desc, details = [], tech, curren
         {current && <span className="cv-now">Current</span>}
       </p>
       <div className="cv-body">
+        {logo && <span className="membership-logo cv-logo">{logo}</span>}
         <h3 className="cv-company">{company}</h3>
         <p className="cv-role">{role}</p>
         {desc && <p className="cv-desc">{desc}</p>}

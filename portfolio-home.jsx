@@ -125,17 +125,10 @@ function HomePage() {
               <div className="who-col">
                 <p>I start by helping you define the vision and scope, then the MVP: system design, functional requirements, features and modules. From there I go page by page, screen by screen, to get the UX and UI right, then test, check and ship. I do all of it myself, with agentic AI engineering.</p>
                 <p>In Hobart I delivered Amigos Translate for Amigos Interpreters &amp; Translators: a staff web platform and an interpreter mobile app, live with real users, replacing their legacy system and paper-based processes.</p>
-                <p>I spent three years as a business analyst and product owner at an insurer, a health-tech company and a service marketplace in Thailand. That is still how I start every project: with the people and the problem, before any code.</p>
               </div>
               <div className="who-col">
+                <p>I spent three years as a business analyst and product owner at an insurer, a health-tech company and a service marketplace. That is still how I start every project: with the people and the problem, before any code.</p>
                 <p>I finish a Master of Information Technology and Systems at the University of Tasmania in May 2027, and I'm taking on projects with Tasmanian businesses now. If part of your business still runs on email, paper or spreadsheets, <NavTo to="/about" className="text-link">let's talk</NavTo>.</p>
-                <div className="who-block">
-                <h3 className="meta-label">Delivered</h3>
-                <ul>
-                  <li>Amigos Translate, a staff web platform and interpreter mobile app for a Hobart interpreting business.</li>
-                  <li>SabaiHub, a SaaS for Thai massage shops in Australia, built and launched.</li>
-                  </ul>
-                </div>
               </div>
             </div>
             <div className="who-side">

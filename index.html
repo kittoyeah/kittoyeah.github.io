@@ -520,15 +520,12 @@
     /* Who I am */
     .who-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding-top: var(--space-md); border-top: var(--rule-thick) solid var(--rule-strong); }
     .who-copy { display: grid; align-content: start; min-width: 0; gap: var(--space-sm); }
-    .who-copy p,
-    .who-copy li { color: var(--color-ink-2); }
+    .who-copy p { color: var(--color-ink-2); }
     .who-col { display: grid; align-content: start; min-width: 0; gap: var(--space-sm); }
     .who-copy .lede { max-width: none; margin-bottom: var(--space-2xs); color: var(--color-ink); font-weight: 600; }
     .who-side { min-width: 0; }
     .who-block { display: grid; align-content: start; min-width: 0; gap: var(--space-xs); }
     .who-block .meta-label { margin: 0; font-weight: 400; letter-spacing: 0.08em; }
-    .who-copy ul { display: grid; gap: var(--space-xs); padding-inline-start: var(--space-md); }
-    .who-copy li::marker { color: var(--color-accent); }
     .proof-list { display: grid; }
     .proof-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: start; padding: var(--space-sm) 0; border-top: var(--rule-hair) solid var(--color-rule-2); }
     .proof-item svg { margin-top: 0.25em; }
@@ -1038,6 +1035,7 @@
     .membership p { max-width: none; margin: var(--space-3xs) 0 0; color: var(--color-muted); }
     .membership-logo { display: flex; align-items: center; justify-content: center; width: 9rem; height: 3.5rem; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-card); background: var(--color-plate); }
     .membership-logo img { display: block; width: auto; max-width: 100%; height: auto; max-height: 2.25rem; object-fit: contain; }
+    .cv-logo { justify-self: start; margin-bottom: var(--space-2xs); }
 
     .about-contact { padding: var(--space-xl) clamp(1rem, 4vw, 2.5rem); background: var(--color-block); color: var(--color-block-ink); }
     .about-contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
@@ -1087,6 +1085,8 @@
       .cv-list--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); }
       .cv-list--compact .cv-row { grid-template-columns: minmax(0, 1fr); border-top: 0; border-bottom: 0; padding-top: 0; }
       .cv-list--compact .cv-period { flex-direction: row; padding-top: 0; }
+      .cv-list--compact .cv-row { align-content: start; }
+      .cv-list--compact .cv-row:not(:has(.cv-logo)) .cv-body { padding-top: calc(3.5rem + var(--space-2xs)); }
       .about-contact-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-xl); }
     }
     @media (min-width: 64rem) {
