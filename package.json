@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-site.mjs"
+    "brand": "node scripts/build-brand.mjs",
+    "build": "npm run brand && node scripts/build-site.mjs"
   },
   "dependencies": {
     "fuse.js": "^7.4.2",

@@ -14,7 +14,7 @@ as machine-readable summaries.
 - Fuse.js for site search
 - A custom Node build script that also generates crawlable HTML entry points
   for each route
-- Design tokens in `tokens.css`, with the design system documented in `design.md`
+- Design tokens generated into `tokens.css` from `brand.config.mjs` (`npm run brand`), with a local `brand-canvas.html` to review colours; the design system is documented in `design.md`
 - GitHub Pages, deployed through GitHub Actions
 
 ## Running the site

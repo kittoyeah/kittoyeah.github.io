@@ -174,19 +174,17 @@ function NavTo({ to, children, className, onClick, style, onMouseEnter, onMouseL
 // ── Theme ────────────────────────────────────────────────────
 const ThemeCtx = React.createContext({ isDark: true, toggle: () => {} });
 function ThemeProvider({ children }) {
-  const getSystemIsDark = () => {
-    if (typeof window === 'undefined' || !window.matchMedia) return true;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  };
-  const [isDark, setIsDark] = React.useState(() => {
-    const next = getSystemIsDark();
-    document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
-    return next;
-  });
+  // The inline script in index.html has already set data-theme: dark unless a light choice was stored.
+  const [isDark, setIsDark] = React.useState(() => document.documentElement.getAttribute('data-theme') !== 'light');
   const toggle = () => {
     setIsDark(d => {
       const next = !d;
-      document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light');
+      const theme = next ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      try { window.localStorage.setItem('theme', theme); } catch (e) { /* storage unavailable: the choice lasts for this visit */ }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const paper = window.getComputedStyle && window.getComputedStyle(document.documentElement).getPropertyValue('--color-paper').trim();
+      if (meta && paper) meta.setAttribute('content', paper);
       return next;
     });
   };
