@@ -25,17 +25,37 @@ window.PROCESS_STEPS = [
 window.PROJECTS = [
   {
     id: "amigo",
-    title: "Amigo Translator",
-    desc: "An operations platform for a Tasmanian interpreting business, replacing fragmented dispatch and paper-based completion workflows with interpreter matching, compliance tracking, mobile job completion, and pay approval.",
+    title: "Amigos Translate",
+    desc: "A staff web platform and interpreter mobile app for a Hobart interpreting business, replacing email and paper with one workflow for dispatch, interpreter matching, compliance, job completion, and pay approval. Winner of the University of Tasmania Outstanding ICT Individual Project award.",
     role: "Business Analyst & Developer",
-    tags: ["Technical Business Analysis", "Product Ownership", "Workflow Design", "Requirements", "Compliance", "Digital Delivery"],
+    tags: ["Software Engineering", "Next.js", "React Native", "TypeScript", "PostgreSQL", "Business Process Improvement"],
+    tools: ["Next.js", "React", "React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Vercel"],
+    toolsLabel: "Stack",
     image: "assets/amigo-thumbnail.png",
     year: "2026",
-    badge: "Owner-approved MVP · Tasmania",
+    badge: "UTAS Outstanding ICT Individual Project",
+    award: {
+      name: "Outstanding ICT Individual Project – Business Process Improvement",
+      project: "Digital Transformation Project for Amigos Translate",
+      institution: "University of Tasmania",
+      sponsor: "Sportstech Tasmania",
+      photos: [
+        {
+          src: "assets/utas-award-presentation.jpg",
+          alt: "Projected slide at the University of Tasmania ceremony reading Outstanding ICT Individual Project, Business Process Improvement, presented to Chris Thiraphadungphong, proudly sponsored by Sportstech Tasmania. Presenters stand beside a table of trophies.",
+          caption: "The award slide at the ceremony: presented to Chris Thiraphadungphong."
+        },
+        {
+          src: "assets/utas-award-finalists.jpg",
+          alt: "Projected slide listing the finalists for Outstanding ICT Individual Project, Business Process Improvement. Digital Transformation Project for Amigos Translate by Chris Thiraphadungphong is listed first, with Sportstech Tasmania named as sponsor.",
+          caption: "The finalists slide, listing Digital Transformation Project for Amigos Translate."
+        }
+      ]
+    },
     summary: {
-      what: "An operations platform for a Tasmanian interpreting business, built around the job lifecycle: dispatch, interpreter matching, completion, compliance, and pay.",
-      did: "Worked with the owner and interpreter users to map operations, validate requirements, bound the MVP, and carry product decisions into a staff web platform and interpreter mobile app.",
-      result: "An owner-approved MVP that is now being built and validated against the business's real day-to-day workflow."
+      what: "A staff web platform and interpreter mobile app for a Hobart interpreting business, built around the job lifecycle: dispatch, interpreter matching, completion, compliance, and pay.",
+      did: "Took the project from discovery as business analyst through product ownership to design, build, testing, and release as the developer, working directly with the owner and interpreter users.",
+      result: "Recognised with the University of Tasmania Outstanding ICT Individual Project award for Business Process Improvement. The MVP is owner-approved and is being built and validated against the real workflow."
     },
     beforeAfter: {
       before: [
@@ -54,8 +74,9 @@ window.PROJECTS = [
       ]
     },
     overview: [
-      "Amigo Translator is an operations platform built for a Tasmanian interpreting business, replacing dispatch and completion work that ran across email, desktop tools, and paper.",
-      "As Business Analyst and Developer, I worked directly with the owner and interpreter users to define the workflow, validate requirements, and shape the product."
+      "Amigos Translate is the digital transformation project I delivered for Amigos Interpreters & Translators, a Hobart interpreting business whose dispatch and completion work ran across email, desktop tools, and paper.",
+      "I started as the business analyst, mapping the workflow with the owner and the interpreters who use it. I stayed on as product owner and developer, so the people who defined the requirements are the same person who built, tested, and released them. That removes the handoff where intent usually gets lost.",
+      "The University of Tasmania recognised the project with its Outstanding ICT Individual Project award for Business Process Improvement, sponsored by Sportstech Tasmania."
     ],
     problemQuote: "Dispatching a job and getting it paid should not depend on checking an inbox, a spreadsheet, and a stack of paper.",
     quoteSupportingOutside: true,
@@ -71,37 +92,80 @@ window.PROJECTS = [
       "Bound the MVP to the operational spine, not the whole business"
     ],
     solution: [
-      "Amigo bounds the MVP around the operational spine of the business: getting a job dispatched, matched to an eligible interpreter, completed, tracked for compliance, and approved for pay.",
+      "The MVP is bounded around the operational spine of the business: getting a job dispatched, matched to an eligible interpreter, completed, tracked for compliance, and approved for pay.",
       "The product splits by where the work happens: a desktop web app for staff running dispatch and oversight, and a mobile app for interpreters responding to jobs and completing them in the field."
     ],
     keyDeliverables: [
       "One shared workflow for job dispatch through to completion",
       "Interpreter matching against eligibility and compliance rules",
-      "Compliance tracking visible per interpreter and job",
-      "Mobile job completion for interpreters in the field",
-      "Structured voucher and pay approval workflow",
+      "Sequential job offers to interpreters",
+      "Compliance monitoring visible per interpreter and job",
+      "Digital job completion on mobile: actual times, a note, and a signature",
+      "Automated pay calculation, with an immutable pay record created when staff approve",
+      "Email workflows and third-party API integrations",
       "Access boundaries scoped to each role"
     ],
     myContribution: [
-      "As Business Analyst and Developer, I worked directly with the owner and interpreter users to define and shape the MVP.",
-      "Discovery combined stakeholder conversations with structured requirements, workflow mapping, and MVP boundaries agreed with the owner."
+      "I own the project end to end across discovery, process analysis, solution design, system architecture, implementation, testing, and iteration.",
+      "My background in business analysis and product ownership shapes how I build. Requirements are written as user stories with acceptance criteria, and each criterion is carried through to a test, so what shipped can be checked against what the owner agreed."
     ],
     workPhases: [
       {
-        phase: "Discover",
-        detail: "Mapped the job workflow end to end: dispatch, interpreter response, job completion, compliance checks, and pay approval, using conversations with the owner and interpreter users."
+        phase: "Discover (analyst)",
+        detail: "Mapped the current-state workflow end to end with the owner and interpreter users: dispatch, interpreter response, job completion, compliance checks, and pay approval."
       },
       {
-        phase: "Define",
-        detail: "Bounded the MVP around that operational spine rather than attempting to rebuild the whole business at once, working with the owner to agree what the first version needed to cover."
+        phase: "Define (analyst, product owner)",
+        detail: "Elicited and validated requirements, defined the future-state workflow, and bounded the MVP around the operational spine rather than the whole business, agreeing scope and priorities with the owner."
       },
       {
-        phase: "Design",
-        detail: "Shaped product decisions around where the work actually happens: a staff desktop web app for dispatch and oversight, an interpreter mobile app for response and completion, plus matching, compliance, and pay-approval rules."
+        phase: "Design (analyst, developer)",
+        detail: "Designed the relational data model and the role boundaries, and made the product decision to split a staff desktop web app from an interpreter mobile app."
       },
       {
-        phase: "Deliver",
-        detail: "The MVP was approved by the business owner and is now being built and validated against the real dispatch, completion, and pay workflow."
+        phase: "Build (developer)",
+        detail: "Implemented backend services, the staff web interface, the interpreter mobile app, email workflows, and third-party API integrations, using agentic, specification-driven development with every change reviewed against its specification."
+      },
+      {
+        phase: "Validate (product owner)",
+        detail: "The MVP was approved by the business owner and is being built out and validated against the real dispatch, completion, and pay workflow."
+      }
+    ],
+    timeline: [
+      {
+        stage: "Discovery",
+        hats: ["Analyst"],
+        copy: "Conversations with the owner and interpreter users to map how a job actually moves from request to payment, and where email and paper get in the way."
+      },
+      {
+        stage: "Tickets and backlog",
+        hats: ["Analyst", "Product owner"],
+        copy: "The workflow is broken into user stories with written acceptance criteria, then prioritised so the first release covers dispatch through to pay approval."
+      },
+      {
+        stage: "Design",
+        hats: ["Analyst", "Developer"],
+        copy: "Relational data model, role-scoped access, and the split between the staff web app and the interpreter mobile app."
+      },
+      {
+        stage: "Build",
+        hats: ["Developer"],
+        copy: "Backend services, web and mobile interfaces, email workflows, and integrations, built against the written specification."
+      },
+      {
+        stage: "CI",
+        hats: ["Developer"],
+        copy: "Each change is checked against its acceptance criteria before it is accepted, so regressions show up early."
+      },
+      {
+        stage: "Release",
+        hats: ["Developer", "Product owner"],
+        copy: "The web platform deploys on Vercel and the mobile app is built with Expo. The release decision stays with the person who owns the requirements."
+      },
+      {
+        stage: "UAT",
+        hats: ["Analyst", "Product owner"],
+        copy: "The owner and interpreter users validate what shipped against the real workflow, and their feedback goes back into the backlog."
       }
     ],
     modules: [
@@ -109,17 +173,28 @@ window.PROJECTS = [
       { name: "Interpreter Mobile App", bullets: ["Job offers and responses", "Mobile job completion", "Compliance document status"] },
       { name: "Matching & Eligibility", bullets: ["Rules-based interpreter matching", "Eligibility and compliance checks before assignment"] },
       { name: "Compliance Tracking", bullets: ["Compliance status visible per interpreter", "Tracked against each job"] },
-      { name: "Voucher & Pay Approval", bullets: ["Structured approval workflow", "Traceable job-to-pay path"] },
+      { name: "Voucher & Pay Approval", bullets: ["Staff review actual times and travel before approving", "Calculated pay shown before it is committed", "Approved pay cannot be silently changed afterwards"] },
       { name: "Privacy Boundaries", wide: true, bullets: ["Access scoped to role", "Client and job information bounded by what each role needs to see"] }
     ],
+    gallery: {
+      dir: "assets/amigo-screens/",
+      items: [
+        { file: "dashboard.png", title: "Dashboard", alt: "Amigos Translate staff dashboard screen", caption: "Staff dashboard" },
+        { file: "bookings.png", title: "Bookings", alt: "Amigos Translate bookings list screen", caption: "Bookings" },
+        { file: "booking-detail.png", title: "Booking detail", alt: "Amigos Translate booking detail screen", caption: "Booking detail" },
+        { file: "allocation.png", title: "Allocation", alt: "Amigos Translate interpreter allocation screen", caption: "Interpreter allocation" },
+        { file: "admin.png", title: "Admin", alt: "Amigos Translate admin screen", caption: "Admin" }
+      ]
+    },
     skillsDemonstrated: [
-      "Technical business analysis",
-      "Product ownership",
-      "Workflow mapping",
-      "Requirements engineering",
+      "Full-stack TypeScript",
+      "Web and mobile delivery",
+      "Relational data modelling",
+      "Role-based access design",
+      "Requirements and acceptance criteria",
       "MVP scoping",
-      "Compliance-aware process design",
-      "Cross-platform product decisions (web + mobile)",
+      "Workflow mapping",
+      "Specification-driven development",
       "Working directly with a business owner"
     ],
     challengeApproachPairs: [
@@ -138,15 +213,19 @@ window.PROJECTS = [
       {
         challenge: "Staff and interpreters need different tools for different contexts: an office desk versus a job in the field.",
         approach: "Split the product across a staff desktop web app and an interpreter mobile app, matched to where each role actually works."
+      },
+      {
+        challenge: "Pay has to be reviewable and trustworthy, not recalculated from memory.",
+        approach: "Staff see the calculated pay before committing, and approval stores an immutable record. Edits after approval are rejected rather than applied."
       }
     ],
     outcomes: [
-      "Operations move through one shared workflow instead of email, desktop tools, and paper, giving the business clearer day-to-day coordination.",
-      "Compliance status is visible against each job and interpreter, instead of being checked manually case by case.",
-      "Job completion, from dispatch through to pay approval, becomes a traceable path rather than a set of disconnected steps."
+      "Recognition: the University of Tasmania awarded the project Outstanding ICT Individual Project for Business Process Improvement, sponsored by Sportstech Tasmania.",
+      "Owner approval: the business owner approved the MVP scope, and it is being built out and validated against the real dispatch, completion, and pay workflow.",
+      "By design, a job now follows one traceable path from dispatch to pay approval, with compliance status visible against each job and interpreter instead of checked by hand."
     ],
     nextStage: [
-      "Amigo's MVP is owner-approved and is now being built and validated directly against the business's real dispatch, completion, and pay workflow."
+      "The MVP is owner-approved and is being built and validated directly against the business's real dispatch, completion, and pay workflow."
     ]
   },
   {
@@ -1067,7 +1146,7 @@ window.PROJECTS = [
       "Ideate, Prototype, and Test are the three modes that find the solution. Ideation is structured: brainwriting and Crazy 8s force quantity before critique, then dot voting and an impact/effort grid surface the shortlist. Prototypes match the risk: paper for flow, wireframes for structure, Wizard of Oz for features whose backend does not exist yet. Every prototype is tested with a handful of real users, **observed rather than asked**. The maxim I work by: __prototype as if you know you're right, but test as if you know you're wrong__.",
       "What survives the test still has to pass the IDEO sweet spot: **desirable, feasible, and viable**. Desirability comes from the users; feasibility and viability enter when the prototype meets engineering and cost reality. ==Two out of three is a known failure mode==, and naming it changes what I pass into the backlog.",
       "The validated solution becomes a story map. Jeff Patton's method inherits Design Thinking's journey thinking: the workflow laid out left to right as backbone activities, tasks hanging underneath, and a release slice drawn as the ==walking skeleton==, the thinnest experience that still changes the work. Each step turns into user stories, each story into Given/When/Then acceptance criteria. The traceability runs end to end: ==insight to point-of-view to HMW to prototype to story to criterion to test==.",
-      "I do this in my own work. From the Amigo Translator build, the voucher-pay story is a real example: 'As bookings staff, when an interpreter has completed a job on mobile (voucher with actual times, note, signature), I want the job's Voucher tab to show the completion record, let me correct actual times and type travel km/minutes from the internal system, show me the calculated pay before I commit, and let me click Approve to persist an immutable VoucherPay snapshot, so pay moves from spreadsheet guesswork to a reviewed, rate-correct, auditable approval.' The acceptance criteria that follow are **one line per behaviour**: 'Given a job completed via the mobile route, the Voucher tab shows actual start/finish, derived duration, note, signatory name/role, travel inputs, and a preview with Wage/Travel/Total'; and the guards are written down too, 'When staff PATCH times or travel after approval, the update returns 409 with no mutation.' The story carries the user's intent, the criteria make it testable, and ==the link from workflow to test case survives all the way to delivery==."
+      "I do this in my own work. From the Amigos Translate build, the voucher-pay story is a real example: 'As bookings staff, when an interpreter has completed a job on mobile (voucher with actual times, note, signature), I want the job's Voucher tab to show the completion record, let me correct actual times and type travel km/minutes from the internal system, show me the calculated pay before I commit, and let me click Approve to persist an immutable VoucherPay snapshot, so pay moves from spreadsheet guesswork to a reviewed, rate-correct, auditable approval.' The acceptance criteria that follow are **one line per behaviour**: 'Given a job completed via the mobile route, the Voucher tab shows actual start/finish, derived duration, note, signatory name/role, travel inputs, and a preview with Wage/Travel/Total'; and the guards are written down too, 'When staff PATCH times or travel after approval, the update returns 409 with no mutation.' The story carries the user's intent, the criteria make it testable, and ==the link from workflow to test case survives all the way to delivery==."
     ],
     "challengeApproachPairs": [
       {
@@ -1126,6 +1205,7 @@ window.BUILD_NOTES = window.PROJECTS
 window.PROJECTS = window.PROJECTS.filter(project => project.type !== "article");
 
 window.ACHIEVEMENTS = [
+  { title: "University of Tasmania", award: "Winner: Outstanding ICT Individual Project, Business Process Improvement" },
   { title: "Australia GovHack 2025", award: "Runner-up — Tasmania’s sole nominee", date: "Nov 2025" },
   { title: "IBM watsonx.ai Hackathon 2025", award: "Global Top 50 — RegionalMate", date: "Sep 2025" }
 ];

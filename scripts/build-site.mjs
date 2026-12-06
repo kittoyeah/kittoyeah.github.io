@@ -14,8 +14,6 @@ const SOCIAL_IMAGE = `${SITE_URL}/assets/og-portfolio.jpg`;
 const sourceFiles = [
   'index.html',
   'google859fbd4b5c9041b1.html',
-  'llm.txt',
-  'llm-txt',
   'llms.txt',
   'resume.txt',
   'tokens.css',
@@ -316,8 +314,8 @@ async function build() {
   const routes = [
     {
       path: '/',
-      title: 'Chris Kittichod | Technical Business Analyst & Product Owner',
-      description: 'Business Analyst & Developer in Hobart with 3+ years across service operations, insurance, health technology, and marketplaces. Open to Technical BA and Product Owner roles.',
+      title: 'Chris Kittichod | Software Engineer in Hobart, Tasmania',
+      description: 'Hobart software engineer building web and mobile systems end to end. UTAS award winner for Amigos Translate, with a business analyst and product owner background.',
       type: 'website',
       robots: 'index, follow',
       entity: {
@@ -329,7 +327,7 @@ async function build() {
     },
     {
       path: '/about',
-      title: 'About Chris Kittichod | Technical Business Analyst & Product Owner',
+      title: 'About Chris Kittichod | Software Engineer and former Business Analyst',
       description: 'How Chris Kittichod works: discovery, stakeholder alignment, requirements, product scope, validation, and delivery alongside engineering teams.',
       type: 'profile',
       robots: 'index, follow',

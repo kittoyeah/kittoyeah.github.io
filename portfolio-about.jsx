@@ -16,7 +16,7 @@ function AboutPage() {
             <h1>About</h1>
             <div className="about-intro-copy">
               <p>
-                I’m a Technical Business Analyst who starts with the people closest to a process. I map the current workflow, surface constraints, and turn what I learn into structured, testable requirements: data models, user stories, acceptance criteria, and functional specifications a delivery team can build from.
+                I’m a software engineer who began as a Technical Business Analyst, and I still start with the people closest to a process. I map the current workflow, surface constraints, and turn what I learn into structured, testable requirements: data models, user stories, acceptance criteria, and functional specifications a delivery team can build from.
               </p>
               <p>
                 I have facilitated more than 20 Design Thinking workshops with large Thai organisations and worked across insurance, health technology, marketplaces, and service operations. Prototypes and UAT keep decisions grounded before and after delivery.

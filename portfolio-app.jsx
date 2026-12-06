@@ -1,8 +1,8 @@
 // ── App + Router ──────────────────────────────────────────────
 const SITE_URL = 'https://kittoyeah.github.io';
 const DEFAULT_SEO = {
-  title: 'Chris Kittichod | Technical Business Analyst & Product Owner',
-  description: 'Business Analyst & Developer in Hobart with 3+ years across service operations, insurance, health technology, and marketplaces. Open to Technical BA and Product Owner roles.',
+  title: 'Chris Kittichod | Software Engineer in Hobart, Tasmania',
+  description: 'Hobart software engineer building web and mobile systems end to end. UTAS award winner for Amigos Translate, with a business analyst and product owner background.',
   type: 'website',
   robots: 'index, follow',
 };
@@ -23,7 +23,7 @@ function pageSeo(path) {
     return {
       ...DEFAULT_SEO,
       path,
-      title: 'About Chris Kittichod | Technical Business Analyst & Product Owner',
+      title: 'About Chris Kittichod | Software Engineer and former Business Analyst',
       description: 'How Chris Kittichod works: discovery, stakeholder alignment, requirements, product scope, validation, and delivery alongside engineering teams.',
       type: 'profile',
     };
