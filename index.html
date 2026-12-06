@@ -510,7 +510,7 @@
     .award-details dd { margin: 0; color: var(--color-block-ink); font-size: var(--text-base); line-height: 1.4; }
     .award-feature .tag-list span { background: var(--color-block-tint); color: var(--color-block-ink); }
     .award-feature .button-link--primary { border-color: var(--color-block-ink); background: var(--color-block-ink); color: var(--color-block); }
-    .award-hero { margin: 0; min-width: 0; align-self: center; }
+    .award-hero { margin: 0; min-width: 0; align-self: start; }
     .award-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-block-line); background: var(--color-block); }
     .award-photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); align-items: start; min-width: 0; }
     .award-photo { margin: 0; min-width: 0; }
@@ -986,7 +986,7 @@
     .about-hero-copy { display: grid; align-content: start; min-width: 0; gap: var(--space-sm); }
     .about-hero h1 { max-width: 14ch; margin: 0 0 var(--space-2xs); font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem); font-weight: 620; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
     .about-lede { max-width: 56ch; margin: 0; color: var(--color-ink); font-family: var(--font-body); font-size: clamp(1.25rem, 0.6vw + 1.1rem, 1.5rem); font-weight: 450; line-height: 1.4; letter-spacing: -0.01em; text-wrap: pretty; }
-    .about-hero-prose { display: grid; gap: var(--space-sm); max-width: 85ch; color: var(--color-ink-2); }
+    .about-hero-prose { display: grid; gap: var(--space-sm); max-width: 68ch; color: var(--color-ink-2); }
     .about-hero-prose p { max-width: none; margin: 0; }
     .about-portrait { width: 100%; max-width: 20rem; aspect-ratio: 4 / 5; }
     .about-portrait img { object-position: 50% 18%; }
@@ -1082,6 +1082,7 @@
       .about-hero-grid { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-xl); }
       .about-portrait { justify-self: end; min-height: 22rem; }
       .about-split { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--space-lg); }
+      .work-step { border-bottom: 0; }
       .about-split h2 { position: sticky; top: 6rem; align-self: start; }
       .cv-list--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-xl); }
       .cv-list--compact .cv-row { grid-template-columns: minmax(0, 1fr); border-top: 0; border-bottom: 0; padding-top: 0; }
@@ -1091,10 +1092,7 @@
     @media (min-width: 64rem) {
       .about-page { --cv-date-col: 11rem; }
       .about-page .work-step p { max-width: none; }
-      .about-page .cv-list:not(.cv-list--compact) .cv-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-lg); }
-      .about-page .cv-list:not(.cv-list--compact) .cv-company,
-      .about-page .cv-list:not(.cv-list--compact) .cv-role { grid-column: 1; }
-      .about-page .cv-list:not(.cv-list--compact) .cv-desc { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin-top: 0.2rem; max-width: none; }
+      .about-page .cv-list:not(.cv-list--compact) .cv-desc { max-width: 70ch; }
       .about-page .cv-list:not(.cv-list--compact) .cv-details { grid-column: 1 / -1; display: block; column-count: 2; column-gap: var(--space-lg); max-width: none; margin-top: var(--space-sm); }
       .about-page .cv-list:not(.cv-list--compact) .cv-details li { break-inside: avoid; margin-bottom: var(--space-2xs); padding-inline-start: 0.25rem; }
       .about-page .cv-list:not(.cv-list--compact) .cv-tech { grid-column: 1 / -1; }
@@ -1282,8 +1280,6 @@
       .who-copy { column-gap: var(--space-xl); }
       .proof-list { column-gap: var(--space-xl); }
       .projects-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
-      .section-head--split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-xl); align-items: end; }
-      .section-head--split p { padding-bottom: 0.4rem; }
       .case-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .career-head { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-xl); }
       .career-head .resume-actions { justify-self: end; margin-top: 0; }

@@ -327,7 +327,7 @@ async function build() {
     },
     {
       path: '/about',
-      title: 'About Chris Kittichod | Software Engineer and former Business Analyst',
+      title: 'About Chris Kittichod | Product Engineer and Business Analyst',
       description: 'How Chris Kittichod works: discovery, stakeholder alignment, requirements, product scope, validation, and delivery alongside engineering teams.',
       type: 'profile',
       robots: 'index, follow',

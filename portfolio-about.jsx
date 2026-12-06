@@ -17,14 +17,14 @@ function AboutPage() {
               <div className="about-hero-copy">
                 <h1 id="about-heading">About</h1>
                 <p className="lede about-lede">
-                  I'm a software engineer who began as a business analyst. I start with the people closest to a process, then build what they need.
+                  I'm a product engineer: part analyst, part developer. I start with the people closest to a process, then build what they need.
                 </p>
                 <div className="about-hero-prose">
                   <p>
                     I map the current workflow, find the constraints, and write requirements a delivery team can build from: data models, user stories, acceptance criteria and functional specifications. I have run more than 20 Design Thinking workshops with large Thai organisations, and worked across insurance, health technology, marketplaces and service operations.
                   </p>
                   <p>
-                    I also build. I work from the spec: requirements set the contract, implementation follows, and tests check what shipped against what was agreed. Prototypes and UAT keep decisions grounded before and after delivery. I'm currently Business Systems Analyst &amp; Developer at Amigos Interpreters &amp; Translators in Hobart.
+                    Then I build it myself: the data model, the backend, and the web and mobile apps. I stay through testing until the people using it say it works. Right now I'm doing that at Amigos Interpreters &amp; Translators in Hobart, as their Business Systems Analyst and Developer.
                   </p>
                 </div>
               </div>
@@ -80,7 +80,7 @@ function AboutPage() {
           <div className="section-head section-head--split">
             <h2 id="career-heading">Career <em>path</em></h2>
             <div className="career-head-aside">
-              <p>Business analysis, workshop facilitation and software delivery in Thailand and Tasmania.</p>
+              <p>From business analyst in Thailand to product engineer in Tasmania.</p>
               <div className="resume-actions">
                 <a className="button-link button-link--primary" href="/assets/chris-kittichod-resume.pdf">Resume in PDF <IconArrowUpRight size={14} /></a>
               </div>

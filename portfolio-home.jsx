@@ -88,7 +88,7 @@ function HomePage() {
                   Turning business problems into <em>working software</em>
                 </h1>
                 <p className="hero-role">
-                  <span className="hero-role-main">Software engineer in Hobart. Formerly a business analyst and product owner.</span>
+                  <span className="hero-role-main">Product engineer in Hobart. I work out what the business needs, then build it.</span>
                   <span className="hero-role-sub">Studying a Master of Information Technology and Systems at the University of Tasmania.</span>
                 </p>
                 <div className="hero-actions">
@@ -123,8 +123,8 @@ function HomePage() {
             <div className="who-copy">
               <p className="lede">I build software from the first conversation to release.</p>
               <div className="who-col">
-                <p>I talk to the people who run a process, design the data model, write the backend and the web and mobile apps, then release and run user acceptance testing.</p>
-                <p>Before engineering I spent three years as a business analyst and product owner at an insurer, a health-tech company and a service marketplace in Thailand. I learned to understand the problem before writing code.</p>
+                <p>Most of my projects start with a conversation, not a spec. I learn how the work actually gets done, then design and build the whole system, from the database to the app on someone's phone.</p>
+                <p>I spent three years as a business analyst and product owner at an insurer, a health-tech company and a service marketplace in Thailand. That is still how I start every project: with the people and the problem, before any code.</p>
               </div>
               <div className="who-col">
                 <p>I am finishing a Master of Information Technology and Systems at the University of Tasmania. I want to build software for Tasmanian businesses.</p>
