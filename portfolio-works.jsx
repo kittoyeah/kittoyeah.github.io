@@ -6,8 +6,8 @@ function WorksPage() {
       <div className="page-shell">
         <FadeIn>
           <header className="works-head">
-            <h1>Works</h1>
-            <p className="lede">Projects I’ve built while studying for my Master of Information Technology and Systems at the University of Tasmania.</p>
+            <h1>Projects</h1>
+            <p className="lede">What I built while studying for my Master of Information Technology and Systems at the University of Tasmania.</p>
           </header>
         </FadeIn>
 
@@ -35,7 +35,7 @@ function WorksCard({ project, lead = false }) {
         </div>
         <p className="project-card-desc">{project.desc}</p>
         <div className="tag-list" aria-label={`${project.title} tags`}>
-          {project.tags.map(tag => <span key={tag}>{tag}</span>)}
+          {project.tags.map(tag => <ToolChip key={tag} name={tag} />)}
         </div>
       </div>
     </NavTo>
@@ -72,52 +72,6 @@ function ProjectCoverMedia({ project }) {
 }
 
 // ── Project Detail ────────────────────────────────────────────
-const SECTIONS = [
-  { key: 'summary', label: 'TL;DR', field: 'summary' },
-  { key: 'prototypeWalkthrough', label: 'Prototype Walkthrough', field: 'prototypeWalkthrough' },
-  { key: 'tools', label: 'Tech Stack', field: 'tools' },
-  { key: 'overview', label: 'Overview', field: 'overview' },
-  { key: 'metrics', label: 'Metrics', field: 'metrics' },
-  { key: 'problemStatement', label: 'Problem', field: 'problemStatement' },
-  { key: 'solution', label: 'Solution', field: 'solution' },
-  { key: 'beforeAfter', label: 'Before / After', field: 'beforeAfter' },
-  { key: 'keyDeliverables', label: 'Key Features', field: 'keyDeliverables' },
-  { key: 'requirementsSample', label: 'Requirements Sample', field: 'requirementsSample' },
-  { key: 'myContribution', label: 'My Contribution', field: 'myContribution' },
-  { key: 'skillsDemonstrated', label: 'Skills Demonstrated', field: 'skillsDemonstrated' },
-  { key: 'engineeringDecisions', label: 'Engineering Decisions', field: 'engineeringDecisions' },
-  { key: 'challengeApproachPairs', label: 'Challenges + Approaches', field: 'challengeApproachPairs' },
-  { key: 'challenges', label: 'Challenges', field: 'challenges' },
-  { key: 'approaches', label: 'Approaches', field: 'approaches' },
-  { key: 'outcomes', label: 'Outcomes', field: 'outcomes' },
-  { key: 'buildNotes', label: 'Build Notes', field: 'buildNotes' },
-  { key: 'nextStage', label: "What's Next", field: 'nextStage' },
-];
-
-const TECH_STACK_ICONS = {
-  'AWS Bedrock': { url: 'assets/tool-icons/aws-bedrock.svg' },
-  'Claude': { url: 'assets/tool-icons/claude-code.svg' },
-  'AWS Step Functions': { url: 'assets/tool-icons/aws-stepfunctions.svg' },
-  'AWS Lambda': { url: 'assets/tool-icons/aws-lambda.svg' },
-  'Amazon S3': { url: 'assets/tool-icons/aws-s3.svg' },
-  'Next.js': { url: 'assets/tool-icons/nextjs.svg' },
-  React: { url: 'assets/tool-icons/react.svg' },
-  TypeScript: { url: 'assets/tool-icons/typescript.svg' },
-  Prisma: { url: 'assets/tool-icons/prisma.svg' },
-  Supabase: { url: 'assets/tool-icons/supabase.svg' },
-  PostgreSQL: { url: 'assets/tool-icons/postgresql.svg' },
-  Vercel: { url: 'assets/tool-icons/vercel.svg' },
-  'Tailwind CSS': { url: 'assets/tool-icons/tailwindcss.svg' },
-  Figma: { url: 'assets/tool-icons/figma.svg' },
-  Miro: { url: 'assets/tool-icons/miro.svg' },
-  Jira: { url: 'assets/tool-icons/jira.svg' },
-  Confluence: { url: 'assets/tool-icons/confluence.svg' },
-  'IBM watsonx.ai': { url: 'assets/tool-icons/ibm-watsonx.svg' },
-  'AI-assisted guidance': { url: 'assets/tool-icons/codex.svg' },
-  'Service Design': { url: 'assets/tool-icons/figjam.svg' },
-  'Design Thinking methods': { url: 'assets/tool-icons/figjam.svg' },
-};
-
 const DEFAULT_SECTION_ORDER = [
   'summary', 'recognition', 'prototypeWalkthrough', 'tools', 'overview', 'metrics',
   'problemStatement', 'goals', 'solution', 'beforeAfter', 'keyDeliverables',
@@ -126,52 +80,64 @@ const DEFAULT_SECTION_ORDER = [
   'outcomes', 'buildNotes', 'nextStage', 'screenshots',
 ];
 
+// A single paragraph reads best beside its heading; longer copy gets the full width in two columns.
+function isShort(content) {
+  return !Array.isArray(content) || content.length < 2;
+}
+
 function getSectionDefs(project, buildNotes, galleryItems = []) {
   const hasPairs = !!project.challengeApproachPairs;
+  const hasSolutionExtras = !!(project.conceptTranslations || project.stakeholderNeeds || project.solutionFollowup);
   return {
-    summary: { label: 'TL;DR', compact: true, has: !!project.summary, render: () => <Summary summary={project.summary} /> },
+    summary: { label: 'TL;DR', has: !!project.summary, render: () => <Summary summary={project.summary} /> },
     recognition: { label: 'Recognition', has: !!project.award, render: () => <RecognitionBlock award={project.award} /> },
-    prototypeWalkthrough: { label: 'Prototype Walkthrough', has: !!project.prototypeWalkthrough, render: () => <PrototypeWalkthrough walkthrough={project.prototypeWalkthrough} prototypeUrl={project.prototypeUrl} projectTitle={project.title} /> },
-    tools: { label: project.toolsLabel || 'Tech Stack', has: !!project.tools, render: () => <TechStackList tools={project.tools} /> },
-    overview: { label: 'Overview', has: !!project.overview, render: () => <TextBlock content={project.overview} /> },
-    metrics: { label: 'Metrics', compact: true, has: !!project.metrics, render: () => <MetricStrip metrics={project.metrics} /> },
+    prototypeWalkthrough: { label: 'Prototype walkthrough', has: !!project.prototypeWalkthrough, render: () => <PrototypeWalkthrough walkthrough={project.prototypeWalkthrough} prototypeUrl={project.prototypeUrl} projectTitle={project.title} /> },
+    tools: { label: project.toolsLabel || 'Tech stack', layout: 'split', has: !!project.tools, render: () => <TechStackList tools={project.tools} /> },
+    overview: { label: 'Overview', layout: isShort(project.overview) ? 'split' : undefined, has: !!project.overview, render: () => <TextBlock content={project.overview} /> },
+    metrics: { label: 'Metrics', has: !!project.metrics, render: () => <MetricStrip metrics={project.metrics} /> },
     problemStatement: { label: 'Problem', emphasis: true, has: !!project.problemStatement, render: () => (
       project.problemQuote
-        ? <PullQuote quote={project.problemQuote} supporting={project.problemStatement} supportingOutside={project.quoteSupportingOutside} />
+        ? <PullQuote quote={project.problemQuote} supporting={project.problemStatement} />
         : <TextBlock content={project.problemStatement} variant="quote" />
     ) },
     goals: { label: 'Goals', has: !!project.goals, render: () => <CardGrid items={project.goals} /> },
-    solution: { label: 'Solution', has: !!project.solution, render: () => (
-      <>
-        <TextBlock content={project.solution} />
-        {project.conceptTranslations && <div className="case-gap"><ConceptTranslationTable items={project.conceptTranslations} /></div>}
-        {project.stakeholderNeeds && <div className="case-gap"><StakeholderNeedTable items={project.stakeholderNeeds} /></div>}
-        {project.solutionFollowup && <div className="case-gap"><TextBlock content={project.solutionFollowup} /></div>}
-      </>
+    solution: { label: 'Solution', layout: (isShort(project.solution) && !hasSolutionExtras) ? 'split' : undefined, has: !!project.solution, render: () => (
+      hasSolutionExtras ? (
+        <div className="case-duo">
+          <TextBlock content={project.solution} />
+          <div className="case-duo-side">
+            {project.conceptTranslations && <ConceptTranslationTable items={project.conceptTranslations} />}
+            {project.stakeholderNeeds && <StakeholderNeedTable items={project.stakeholderNeeds} />}
+            {project.solutionFollowup && <TextBlock content={project.solutionFollowup} />}
+          </div>
+        </div>
+      ) : <TextBlock content={project.solution} />
     ) },
-    beforeAfter: { label: 'Before / After', compact: true, has: !!project.beforeAfter, render: () => <BeforeAfter pairs={project.beforeAfter} /> },
-    keyDeliverables: { label: 'Key Features', has: !!project.keyDeliverables, render: () => <CardGrid items={project.keyDeliverables} /> },
-    requirementsSample: { label: 'Requirements Sample', has: !!project.requirementsSample, render: () => <RequirementsSample sample={project.requirementsSample} /> },
-    myContribution: { label: 'My Contribution', has: !!project.myContribution, render: () => (
-      <>
-        <TextBlock content={project.myContribution} />
-        {project.workPhases && <div className="case-gap"><WorkPhaseList phases={project.workPhases} /></div>}
-      </>
+    beforeAfter: { label: 'Before and after', has: !!project.beforeAfter, render: () => <BeforeAfter pairs={project.beforeAfter} /> },
+    keyDeliverables: { label: 'Key features', has: !!project.keyDeliverables, render: () => <CardGrid items={project.keyDeliverables} /> },
+    requirementsSample: { label: 'Requirements sample', has: !!project.requirementsSample, render: () => <RequirementsSample sample={project.requirementsSample} /> },
+    myContribution: { label: 'My contribution', layout: (isShort(project.myContribution) && !project.workPhases) ? 'split' : undefined, has: !!project.myContribution, render: () => (
+      project.workPhases ? (
+        <div className="case-duo">
+          <TextBlock content={project.myContribution} />
+          <WorkPhaseList phases={project.workPhases} />
+        </div>
+      ) : <TextBlock content={project.myContribution} />
     ) },
     timeline: { label: 'End-to-end delivery', has: !!project.timeline, render: () => <DeliveryTimeline stages={project.timeline} /> },
-    architecture: { label: 'System Architecture', has: !!project.architecture, render: () => <ArchitectureBlock architecture={project.architecture} title={project.title} /> },
+    architecture: { label: 'System architecture', has: !!project.architecture, render: () => <ArchitectureBlock architecture={project.architecture} title={project.title} /> },
     modules: { label: 'Features', has: !!project.modules, render: () => <BentoGrid items={project.modules} /> },
     gallery: { label: 'Screens', has: galleryItems.length > 0, render: () => <ScreenGallery items={galleryItems} /> },
-    skillsDemonstrated: { label: 'Skills Demonstrated', has: !!project.skillsDemonstrated, render: () => <TagList items={project.skillsDemonstrated} /> },
-    engineeringDecisions: { label: 'Engineering Decisions', has: !!project.engineeringDecisions, render: () => <LineList items={project.engineeringDecisions} /> },
-    challengeApproachPairs: { label: 'Challenges + Approaches', has: hasPairs, render: () => <ChallengeApproachGrid pairs={project.challengeApproachPairs} /> },
+    skillsDemonstrated: { label: 'Skills', layout: 'split', has: !!project.skillsDemonstrated, render: () => <TagList items={project.skillsDemonstrated} /> },
+    engineeringDecisions: { label: 'Engineering decisions', has: !!project.engineeringDecisions, render: () => <LineList items={project.engineeringDecisions} /> },
+    challengeApproachPairs: { label: 'Challenges and approaches', has: hasPairs, render: () => <ChallengeApproachGrid pairs={project.challengeApproachPairs} /> },
     challenges: { label: 'Challenges', has: !!project.challenges && !hasPairs, render: () => <NumberedList items={project.challenges} /> },
     approaches: { label: 'Approaches', has: !!project.approaches && !hasPairs, render: () => <LineList items={project.approaches} /> },
-    tradeoffs: { label: 'Trade-offs & Design Decisions', has: !!project.tradeoffs, render: () => <TradeoffList items={project.tradeoffs} /> },
-    lessons: { label: 'Lessons Learned', has: !!project.lessons, render: () => <LineList items={project.lessons} /> },
+    tradeoffs: { label: 'Trade-offs and decisions', has: !!project.tradeoffs, render: () => <TradeoffList items={project.tradeoffs} /> },
+    lessons: { label: 'Lessons', has: !!project.lessons, render: () => <LineList items={project.lessons} /> },
     outcomes: { label: 'Outcomes', emphasis: true, has: !!project.outcomes, render: () => <OutcomeList items={project.outcomes} layout={project.outcomeLayout} /> },
-    buildNotes: { label: 'Build Notes', has: buildNotes.length > 0, render: () => <BuildNotesList notes={buildNotes} /> },
-    nextStage: { label: "What's Next", has: !!project.nextStage && project.id !== 'sabaihub', render: () => (
+    buildNotes: { label: 'Build notes', has: buildNotes.length > 0, render: () => <BuildNotesList notes={buildNotes} /> },
+    nextStage: { label: 'Next', layout: (isShort(project.nextStage) && !project.plannedImprovements) ? 'split' : undefined, has: !!project.nextStage && project.id !== 'sabaihub', render: () => (
       <>
         <TextBlock content={project.nextStage} />
         {project.plannedImprovements && <div className="case-gap"><CardGrid items={project.plannedImprovements} /></div>}
@@ -194,13 +160,13 @@ function ArchitectureBlock({ architecture, title }) {
 
 function RequirementsSample({ sample }) {
   return (
-    <div className="case-req">
+    <div className={`case-req${sample.prioritisation ? ' case-req--two' : ''}`}>
       <div className="case-req-story">
         <p className="meta-label">User story</p>
         <p className="case-req-story-text">{sample.story}</p>
       </div>
 
-      <div>
+      <div className="case-req-ac">
         <h3 className="case-subhead">Acceptance criteria</h3>
         <ol className="case-req-list">
           {sample.acceptanceCriteria.map((c, i) => (
@@ -220,8 +186,8 @@ function RequirementsSample({ sample }) {
       )}
 
       {sample.prioritisation && (
-        <div>
-          <h3 className="case-subhead">Prioritisation: MVP order</h3>
+        <div className="case-req-pri">
+          <h3 className="case-subhead">MVP priority order</h3>
           <ol className="case-req-list">
             {sample.prioritisation.map((row, i) => (
               <li key={row.item}>
@@ -237,18 +203,10 @@ function RequirementsSample({ sample }) {
 }
 
 function BentoGrid({ items }) {
-  // Two columns: a wide card takes a full row, and a lone last card also takes the full row.
-  let col = 0;
-  const spans = items.map((it, i) => {
-    if (it.wide) { col = 0; return true; }
-    const alone = i === items.length - 1 && col === 0;
-    col = alone ? 0 : (col + 1) % 2;
-    return alone;
-  });
   return (
     <div className="case-bento">
-      {items.map((it, i) => (
-        <div key={it.name} className={`case-bento-card${spans[i] ? ' case-bento-card--wide' : ''}`}>
+      {items.map(it => (
+        <div key={it.name} className={`case-bento-card${it.wide ? ' case-bento-card--wide' : ''}`}>
           <h3>{it.name}</h3>
           {it.bullets ? (
             <ul>
@@ -293,7 +251,7 @@ function ScreenshotsBlock({ screenshots }) {
   if (screenshots && screenshots.todo) {
     return (
       <p className="case-placeholder">
-        Product screenshots coming soon{screenshots.note ? `: ${screenshots.note}` : ''}.
+        Screenshots to come{screenshots.note ? `: ${screenshots.note}` : ''}.
       </p>
     );
   }
@@ -343,7 +301,7 @@ function ScreenGallery({ items }) {
       <p className="case-intro">
         Screens from the Amigos Translate staff web platform.
       </p>
-      <ul className="case-gallery">
+      <ul className={`case-gallery${items.length >= 6 ? ' case-gallery--many' : ''}`}>
         {items.map(item => (
           <li key={item.file}>
             <figure>
@@ -377,7 +335,7 @@ function DeliveryTimeline({ stages }) {
   return (
     <div>
       <p className="case-intro">
-        One person carried the work from the first conversation to the release, switching between analyst, product owner, and developer as each stage needed.
+        I carried the work from the first conversation to release, switching between analyst, product owner and developer as each stage needed.
       </p>
       <ol className="case-timeline">
         {stages.map((stage, i) => (
@@ -397,7 +355,7 @@ function DeliveryTimeline({ stages }) {
   );
 }
 
-function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works", backLabel = "Back to Works", disablePrevNext = false }) {
+function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works", backLabel = "Back to projects", disablePrevNext = false }) {
   const { navigate } = useRouter();
   const project = collection.find(p => p.id === id);
   const [activeKey, setActiveKey] = React.useState(null);
@@ -504,7 +462,7 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
 
           <div className="case-main">
             {orderedSections.map(({ key, def }) => (
-              <CaseSection key={key} id={key} label={sectionLabel(key, def.label)} compact={def.compact} emphasis={def.emphasis}>
+              <CaseSection key={key} id={key} label={sectionLabel(key, def.label)} split={def.layout === 'split'} emphasis={def.emphasis}>
                 {def.render()}
               </CaseSection>
             ))}
@@ -589,7 +547,7 @@ function renderInline(text, keyBase) {
 function TextBlock({ content, variant }) {
   const items = Array.isArray(content) ? content : [content];
   return (
-    <div className={`case-prose${variant === 'quote' ? ' case-prose--quote' : ''}`}>
+    <div className={`case-prose${variant === 'quote' ? ' case-prose--quote' : items.length > 1 ? ' case-prose--cols' : ''}`}>
       {items.map((item, i) => (
         <p key={i}>{renderInline(item, i)}</p>
       ))}
@@ -614,7 +572,7 @@ function ExternalProjectLink({ href, label, primary = false }) {
 function PrototypeWalkthrough({ walkthrough, prototypeUrl, projectTitle }) {
   const embedUrl = `https://www.youtube.com/embed/${walkthrough.youtubeId}`;
   return (
-    <div>
+    <div className="case-proto">
       <div className="case-video card-media">
         <iframe
           title={`${projectTitle} prototype walkthrough`}
@@ -624,10 +582,10 @@ function PrototypeWalkthrough({ walkthrough, prototypeUrl, projectTitle }) {
           loading="lazy"
         />
       </div>
-      {walkthrough.description && <p className="case-intro case-intro--after">{walkthrough.description}</p>}
-      {prototypeUrl && (
-        <div className="case-gap">
-          <ExternalProjectLink href={prototypeUrl} label={walkthrough.linkLabel || 'Open prototype'} />
+      {(walkthrough.description || prototypeUrl) && (
+        <div className="case-proto-side">
+          {walkthrough.description && <p className="case-intro">{walkthrough.description}</p>}
+          {prototypeUrl && <ExternalProjectLink href={prototypeUrl} label={walkthrough.linkLabel || 'Open prototype'} />}
         </div>
       )}
     </div>
@@ -689,20 +647,16 @@ function MetricStrip({ metrics }) {
   );
 }
 
-function PullQuote({ quote, supporting, supportingOutside = false }) {
+function PullQuote({ quote, supporting }) {
   const supportItems = Array.isArray(supporting) ? supporting : [supporting];
-  const support = (
-    <div className="case-prose case-pullquote-support">
-      {supportItems.map((item, i) => <p key={i}>{renderInline(item, i)}</p>)}
-    </div>
-  );
   return (
-    <div>
+    <div className="case-pullquote-wrap">
       <figure className="case-pullquote">
         <blockquote><p>{quote}</p></blockquote>
-        {!supportingOutside && support}
       </figure>
-      {supportingOutside && <div className="case-gap">{support}</div>}
+      <div className="case-prose case-pullquote-support">
+        {supportItems.map((item, i) => <p key={i}>{renderInline(item, i)}</p>)}
+      </div>
     </div>
   );
 }
@@ -793,7 +747,7 @@ function BuildNotesList({ notes }) {
 function TagList({ items }) {
   return (
     <ul className="tag-list case-tags">
-      {items.map(item => <li key={item}>{item}</li>)}
+      {items.map(item => <ToolChip as="li" key={item} name={item} />)}
     </ul>
   );
 }
@@ -802,12 +756,12 @@ function TechStackList({ tools }) {
   return (
     <ul className="case-tools">
       {tools.map(tool => {
-        const icon = TECH_STACK_ICONS[tool];
+        const hasIcon = !!resolveToolIcon(tool, true);
         return (
           <li key={tool}>
             <span className="case-tool-icon">
-              {icon ? (
-                <img src={icon.url} alt="" width="20" height="20" referrerPolicy="no-referrer" />
+              {hasIcon ? (
+                <ToolIcon name={tool} size={20} loose />
               ) : (
                 <span className="meta-label">{tool.slice(0, 2)}</span>
               )}
@@ -822,7 +776,7 @@ function TechStackList({ tools }) {
 
 function NumberedList({ items }) {
   return (
-    <ol className="case-numbered">
+    <ol className={`case-numbered case-numbered--n${Math.min(items.length, 4)}`}>
       {items.map((item, i) => (
         <li key={i}>
           <span className="display-numeral case-numbered-num" aria-hidden="true">{i + 1}</span>
@@ -854,7 +808,7 @@ function ChallengeApproachGrid({ pairs }) {
 
 function LineList({ items }) {
   return (
-    <ul className="case-lines">
+    <ul className={`case-lines case-lines--n${Math.min(items.length, 4)}`}>
       {items.map((item, i) => <li key={i}><p>{item}</p></li>)}
     </ul>
   );
@@ -862,7 +816,7 @@ function LineList({ items }) {
 
 function OutcomeList({ items, layout = 'grid' }) {
   return (
-    <ul className={`case-outcomes${layout === 'horizontal' ? ' case-outcomes--list' : ''}`}>
+    <ul className={`case-outcomes case-outcomes--n${items.length}${layout === 'horizontal' ? ' case-outcomes--list' : ''}`}>
       {items.map((item, i) => (
         <li key={i}>
           <span aria-hidden="true" className="case-outcome-mark" />
@@ -877,9 +831,9 @@ function SectionDivider() {
   return <div aria-hidden="true" className="rule-thin" />;
 }
 
-function CaseSection({ id, label, children, compact = false, emphasis = false }) {
+function CaseSection({ id, label, children, split = false, emphasis = false }) {
   return (
-    <section id={id} className={`case-section${emphasis ? ' case-section--emphasis' : ''}${compact ? ' case-section--compact' : ''}`} aria-labelledby={`${id}-heading`}>
+    <section id={id} className={`case-section${emphasis ? ' case-section--emphasis' : ''}${split ? ' case-section--split' : ''}`} aria-labelledby={`${id}-heading`}>
       <h2 id={`${id}-heading`}>{label}</h2>
       <div className="case-section-body">{children}</div>
     </section>
@@ -907,7 +861,7 @@ function PrevNextCard({ project, dir }) {
 const ARTICLE_DOMAINS = {
   sabaihub: 'SaaS · shop operations',
   'connection-copilot': 'AI · utility workflows',
-  'ba-practice': 'BA method · discovery & requirements',
+  'ba-practice': 'BA method, discovery and requirements',
 };
 const GENERIC_ARTICLE_TAGS = ['Article', 'Build Note'];
 
@@ -918,7 +872,7 @@ function articleSkills(note) {
 function ArticleContextBlock({ note }) {
   const parent = (window.PROJECTS || []).find(p => p.id === note.parentId);
   const projectRoute = parent ? `/works/${parent.id}` : null;
-  const role = note.role || 'Founder & Software Engineer';
+  const role = note.role || 'Founder and software engineer';
   const domain = note.domain || ARTICLE_DOMAINS[note.parentId] || null;
   const skills = articleSkills(note);
 
@@ -932,7 +886,7 @@ function ArticleContextBlock({ note }) {
     domain && { label: 'Domain', node: <span>{domain}</span> },
     skills.length > 0 && { label: 'Skills', node: (
       <span className="tag-list">
-        {skills.map(s => <span key={s}>{s}</span>)}
+        {skills.map(s => <ToolChip key={s} name={s} />)}
       </span>
     ) },
   ].filter(Boolean);
@@ -962,7 +916,7 @@ function estimateReadTime(note) {
   };
   ['desc', 'overview', 'problemStatement', 'problemQuote', 'solution', 'keyDeliverables', 'myContribution', 'engineeringDecisions', 'challenges', 'approaches', 'challengeApproachPairs', 'beforeAfter', 'outcomes', 'summary', 'nextStage'].forEach(k => collect(note[k]));
   const words = parts.join(' ').split(/\s+/).filter(Boolean).length;
-  return `${Math.max(1, Math.round(words / 200))} min`;
+  return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
 function groupWritingByProject() {
@@ -988,8 +942,8 @@ function WritingPage() {
         <FadeIn>
           <header className="writing-head">
             <h1>Writing</h1>
-            <p className="lede">Write-ups on discovery, requirements, and delivery, grouped by the work they came from. Pick a group to read its pieces.</p>
-            <span className="meta-label">{total} pieces</span>
+            <p className="lede">Notes on discovery, requirements and delivery, grouped by the project they came from.</p>
+            <span className="meta-label">{total} {total === 1 ? 'piece' : 'pieces'}</span>
           </header>
         </FadeIn>
         <ul className="index-list writing-hub">
@@ -1026,7 +980,6 @@ function WritingHubCard({ group }) {
           </div>
         )}
         <span className="writing-hub-cta">
-          <span className="meta-label">{label}</span>
           <span className="writing-hub-read">Read {label} <IconArrowUpRight size={14} /></span>
         </span>
       </div>

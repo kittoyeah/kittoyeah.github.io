@@ -250,7 +250,7 @@ function NotFoundPage({ onBack }) {
       <div className="page-shell">
         <span className="mono-label">404</span>
         <h1>Page not <em>found</em></h1>
-        <p>This portfolio page does not exist or has moved.</p>
+        <p>This page does not exist or has moved.</p>
         <button type="button" onClick={onBack} className="button-link button-link--primary">
           Back home <IconArrowUpRight size={14} />
         </button>

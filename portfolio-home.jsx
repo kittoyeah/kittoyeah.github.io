@@ -42,11 +42,11 @@ function AmigoFeature({ project }) {
         <div className="award-body">
           <div className="award-copy">
             <p className="award-lede">
-              A staff web platform and interpreter mobile app that replaced email and paper dispatch at a Hobart interpreting business. I took it from discovery as the business analyst through to design, build, and release as the developer.
+              A staff web platform and interpreter mobile app that replaced email and paper dispatch at a Hobart interpreting business. I ran discovery as the business analyst, then designed, built and released it as the developer.
             </p>
             <AwardDetails award={project.award} />
             <div className="tag-list" aria-label={`${project.title} stack`}>
-              {project.tools.map(tool => <span key={tool}>{tool}</span>)}
+              {project.tools.map(tool => <ToolChip key={tool} name={tool} />)}
             </div>
             <div className="hero-actions">
               <NavTo to={`/works/${project.id}`} className="button-link button-link--primary">
@@ -54,7 +54,13 @@ function AmigoFeature({ project }) {
               </NavTo>
             </div>
           </div>
-          <AwardPhotos award={project.award} />
+          <figure className="award-hero">
+            <img
+              src="/assets/amigos-translate-hero.webp"
+              alt="Amigos Translate: staff web app jobs page, with the Amigos logo"
+              width="2400" height="1500" loading="lazy" decoding="async"
+            />
+          </figure>
         </div>
       </div>
     </section>
@@ -82,8 +88,8 @@ function HomePage() {
                   Turning business problems into <em>working software</em>
                 </h1>
                 <p className="hero-role">
-                  <span className="hero-role-main">Software engineer · formerly business analyst and product owner</span>
-                  <span className="hero-role-sub">Master of Information Technology and Systems · University of Tasmania</span>
+                  <span className="hero-role-main">Software engineer in Hobart. Formerly a business analyst and product owner.</span>
+                  <span className="hero-role-sub">Studying a Master of Information Technology and Systems at the University of Tasmania.</span>
                 </p>
                 <div className="hero-actions">
                   <NavTo to="/works" className="button-link button-link--primary">
@@ -115,25 +121,37 @@ function HomePage() {
           <div className="who-grid">
             <h2 id="who-i-am-heading">Who I <em>am</em></h2>
             <div className="who-copy">
-              <p className="lede"><strong style={{ fontWeight: 'inherit' }}>Chris Kittichod</strong></p>
-              <p>I am a software engineer who builds end to end: from the first conversation with the people who run a process, through data models, backend services, and web and mobile apps, to release and user acceptance testing.</p>
-              <p>Before engineering I spent three years in business analysis and product ownership across insurance, health technology, and multi-tenant platforms in Thailand. That background is my edge: I understand the business problem before I write the first line of code.</p>
-              <p>I am completing a Master of Information Technology and Systems at the University of Tasmania, and I build for Tasmanian businesses.</p>
-              <ul>
-                <li>Delivered Amigos Translate, a staff web platform and interpreter mobile app for a Hobart interpreting business.</li>
-                <li>Built and launched SabaiHub, a SaaS for Thai massage shops in Australia.</li>
-              </ul>
+              <p className="lede">I build software from the first conversation to release.</p>
+              <div className="who-col">
+                <p>I talk to the people who run a process, design the data model, write the backend and the web and mobile apps, then release and run user acceptance testing.</p>
+                <p>Before engineering I spent three years as a business analyst and product owner at an insurer, a health-tech company and a service marketplace in Thailand. I learned to understand the problem before writing code.</p>
+              </div>
+              <div className="who-col">
+                <p>I am finishing a Master of Information Technology and Systems at the University of Tasmania. I want to build software for Tasmanian businesses.</p>
+                <div className="who-block">
+                <h3 className="meta-label">Delivered</h3>
+                <ul>
+                  <li>Amigos Translate, a staff web platform and interpreter mobile app for a Hobart interpreting business.</li>
+                  <li>SabaiHub, a SaaS for Thai massage shops in Australia, built and launched.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div className="who-side">
               {achievements.length > 0 && (
-                <div className="proof-list" role="list" aria-label="Selected recognition">
-                  {achievements.map(achievement => (
-                    <div className="proof-item" role="listitem" key={achievement.title}>
-                      <IconTrophy size={18} style={{ color: 'var(--color-proof)' }} />
-                      <div>
-                        <p className="proof-award">{achievement.award}</p>
-                        <p className="proof-meta">{achievement.date ? `${achievement.title} · ${achievement.date}` : achievement.title}</p>
+                <div className="who-block">
+                  <h3 className="meta-label">Recognition</h3>
+                  <div className="proof-list" role="list" aria-label="Selected recognition">
+                    {achievements.map(achievement => (
+                      <div className="proof-item" role="listitem" key={achievement.title}>
+                        <IconTrophy size={18} className="proof-icon" />
+                        <div>
+                          <p className="proof-award">{achievement.award}</p>
+                          <p className="proof-meta">{achievement.date ? `${achievement.title} · ${achievement.date}` : achievement.title}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -147,7 +165,7 @@ function HomePage() {
         <div className="page-shell">
           <div className="section-head section-head--split">
             <h2 id="selected-work-heading">More <em>projects</em></h2>
-            <p>Independent and hackathon work that shows the same end-to-end approach.</p>
+            <p>A live SaaS for Thai massage shops and an AI review workflow for a utility.</p>
           </div>
 
           <div className="projects-compact">
@@ -165,11 +183,11 @@ function HomePage() {
       </section>
 
       {buildNotes.length > 0 && (
-        <section className="content-section" aria-labelledby="build-notes-heading">
+        <section className="content-section content-section--surface" aria-labelledby="build-notes-heading">
           <div className="page-shell">
             <div className="section-head section-head--split">
               <h2 id="build-notes-heading">Build <em>notes</em></h2>
-              <p>Short engineering write-ups on architecture, AI-assisted delivery, and shipping features, drawn from products I have built.</p>
+              <p>Short write-ups from products I have built: shipping a feature, working with AI tools, and system architecture.</p>
             </div>
             <ul className="build-notes-list index-list">
               {buildNotes.map(note => (
@@ -194,6 +212,8 @@ function HomePage() {
   );
 }
 
+const TOOLKIT = ['React', 'TypeScript', 'Node.js', 'Next.js', 'React Native', 'PostgreSQL', 'Prisma', 'Supabase', 'SQL', 'AWS', 'GitHub', 'Playwright', 'Claude Code', 'Jira', 'Confluence', 'Figma', 'Miro'];
+
 function HowIWorkSection() {
   const steps = window.PROCESS_STEPS || [];
 
@@ -202,7 +222,7 @@ function HowIWorkSection() {
       <div className="page-shell">
         <div className="section-head section-head--split">
           <h2 id="how-i-work-heading">How I <em>work</em></h2>
-          <p>A practical path from an ambiguous workflow to a solution a delivery team can build and users can validate.</p>
+          <p>I start with the workflow as it runs today and finish with software that users have tested.</p>
         </div>
 
         <ol className="work-steps">
@@ -217,9 +237,12 @@ function HowIWorkSection() {
           ))}
         </ol>
 
-        <p className="toolkit-line">
-          Selected toolkit: React · TypeScript · Node.js · Next.js · React Native · PostgreSQL · Prisma · Supabase · SQL · AWS · GitHub · Playwright · Claude Code · Jira · Confluence · Figma · Miro
-        </p>
+        <div className="toolkit-line">
+          <h3 className="meta-label">Toolkit</h3>
+          <div className="tag-list tag-list--toolkit">
+            {TOOLKIT.map(tool => <ToolChip key={tool} name={tool} size={20} />)}
+          </div>
+        </div>
       </div>
     </section>
   );

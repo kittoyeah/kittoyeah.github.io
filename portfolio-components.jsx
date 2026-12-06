@@ -114,6 +114,111 @@ function IconX({ size = 18, className = '' }) {
   );
 }
 
+// ── Tool icons ───────────────────────────────────────────────
+// One map from normalised tool names to icon files. Normalising lowercases and drops every
+// character that is not a letter or digit, so "Next.js", "next js" and "NEXTJS" all match.
+// Modes: 'mono' = single-colour mark drawn with a CSS mask so it follows the text colour in both
+// themes; 'tint' = single-colour mark in the brand colour, drawn with a mask, using a darker shade of the
+// same hue on light surfaces (the pale brand cyan is too faint on a light chip) and the brand colour in dark;
+// 'colour' = multicolour or brand-coloured image; 'plate' = image that sits on a light
+// plate in dark theme because its colours are too dark to read on the dark chip.
+const TOOL_ICON_DIR = '/assets/tool-icons/';
+const TOOL_ICON_FILES = {
+  react: ['react.svg', 'tint', '#087EA4', '#61DAFB'],
+  nextjs: ['nextjs-mono.svg', 'mono'],
+  typescript: ['typescript.svg', 'colour'],
+  javascript: ['javascript.svg', 'colour'],
+  nodejs: ['nodejs.svg', 'colour'],
+  python: ['python.svg', 'colour'],
+  postgresql: ['postgresql.svg', 'colour'],
+  sql: ['sql.svg', 'mono'],
+  prisma: ['prisma.svg', 'mono'],
+  supabase: ['supabase.svg', 'colour'],
+  vercel: ['vercel.svg', 'mono'],
+  tailwindcss: ['tailwindcss.svg', 'colour'],
+  expo: ['expo.svg', 'mono'],
+  vite: ['vite.svg', 'colour'],
+  vitest: ['vitest.svg', 'colour'],
+  playwright: ['playwright.svg', 'plate'],
+  git: ['git.svg', 'colour'],
+  github: ['github.svg', 'mono'],
+  githubactions: ['github-actions.svg', 'colour'],
+  aws: ['aws.svg', 'plate'],
+  awsbedrock: ['aws-bedrock.svg', 'colour'],
+  awslambda: ['aws-lambda.svg', 'colour'],
+  awss3: ['aws-s3.svg', 'colour'],
+  awsstepfunctions: ['aws-stepfunctions.svg', 'colour'],
+  azure: ['azure.svg', 'colour'],
+  claude: ['claude-code.svg', 'colour'],
+  codex: ['codex.svg', 'mono'],
+  langchain: ['langchain.svg', 'mono'],
+  langgraph: ['langgraph.svg', 'mono'],
+  ibmwatsonx: ['ibm-watsonx.svg', 'colour'],
+  jira: ['jira.svg', 'plate'],
+  confluence: ['confluence.svg', 'plate'],
+  figma: ['figma.svg', 'colour'],
+  figjam: ['figjam.svg', 'colour'],
+  miro: ['miro.svg', 'colour'],
+  notion: ['notion.svg', 'mono'],
+  linear: ['linear.svg', 'colour'],
+  googleworkspace: ['google-workspace.svg', 'colour'],
+  microsoft365: ['microsoft-365.svg', 'colour'],
+};
+const TOOL_ICON_ALIASES = {
+  next: 'nextjs', reactnative: 'react', reactjs: 'react', ts: 'typescript', js: 'javascript',
+  node: 'nodejs', postgres: 'postgresql', psql: 'postgresql', supabaseauth: 'supabase',
+  tailwind: 'tailwindcss', amazonwebservices: 'aws', bedrock: 'awsbedrock', amazonbedrock: 'awsbedrock',
+  lambda: 'awslambda', amazonlambda: 'awslambda', amazons3: 'awss3', s3: 'awss3',
+  stepfunctions: 'awsstepfunctions', awsstepfunction: 'awsstepfunctions', azureai: 'azure', microsoftazure: 'azure',
+  claudecode: 'claude', claudeai: 'claude', openaicodex: 'codex', ibmwatsonxai: 'ibmwatsonx', watsonx: 'ibmwatsonx',
+  githubaction: 'githubactions', gsuite: 'googleworkspace', microsoftoffice365: 'microsoft365', office365: 'microsoft365',
+};
+// Method names the case-study stack lists already pictured with a tool mark. Only used when loose is set.
+const TOOL_ICON_STACK_ONLY = {
+  aiassistedguidance: 'codex', servicedesign: 'figjam', designthinkingmethods: 'figjam',
+};
+function normaliseToolName(name) {
+  return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+function resolveToolIcon(name, loose = false) {
+  const key = normaliseToolName(name);
+  const id = TOOL_ICON_FILES[key] ? key : (TOOL_ICON_ALIASES[key] || (loose ? TOOL_ICON_STACK_ONLY[key] : null));
+  const entry = id && TOOL_ICON_FILES[id];
+  return entry ? { id, src: TOOL_ICON_DIR + entry[0], mode: entry[1], tint: entry.slice(2) } : null;
+}
+// The mark only. Returns null when there is no known icon, so callers fall back to the plain label.
+function ToolIcon({ name, size = 16, loose = false, className = '' }) {
+  const icon = resolveToolIcon(name, loose);
+  if (!icon) return null;
+  const masked = icon.mode === 'mono' || icon.mode === 'tint';
+  const cls = `tool-icon tool-icon--${masked ? 'mono' : 'img'}${icon.mode === 'tint' ? ' tool-icon--tint' : ''}${icon.mode === 'plate' ? ' tool-icon--plate' : ''}${className ? ` ${className}` : ''}`;
+  if (masked) {
+    const style = { width: size, height: size, '--tool-mask': `url(${icon.src})` };
+    if (icon.mode === 'tint') { style['--tint-light'] = icon.tint[0]; style['--tint-dark'] = icon.tint[1]; }
+    return <i className={cls} aria-hidden="true" style={style} />;
+  }
+  return <img className={cls} src={icon.src} alt="" aria-hidden="true" width={size} height={size} loading="lazy" decoding="async" />;
+}
+// A chip with the mark on the left and the label unchanged. Without a known icon it is the plain chip.
+function ToolChip({ name, size = 16, as: Tag = 'span', loose = false, className = '' }) {
+  return (
+    <Tag className={`tool-chip${className ? ` ${className}` : ''}`}>
+      <ToolIcon name={name} size={size} loose={loose} />
+      {name}
+    </Tag>
+  );
+}
+// Tool names inside a short list item: the mark sits before each recognised name, the rest stays text.
+const TOOL_TEXT_NAMES = ['Claude Code', 'Codex', 'AWS Bedrock', 'Azure AI', 'LangChain', 'LangGraph'];
+function ToolText({ text, size = 16 }) {
+  const pattern = new RegExp(`(${TOOL_TEXT_NAMES.join('|')})`, 'g');
+  return text.split(pattern).map((part, i) => (
+    TOOL_TEXT_NAMES.includes(part)
+      ? <span className="tool-inline" key={i}><ToolIcon name={part} size={size} />{part}</span>
+      : part
+  ));
+}
+
 // ── Router ───────────────────────────────────────────────────
 const RouterCtx = React.createContext({ path: '/', navigate: () => {} });
 
@@ -218,7 +323,14 @@ function ExperienceRow({ company, role, period, desc, details = [], tech, curren
             {details.map(detail => <li key={detail}>{detail}</li>)}
           </ul>
         )}
-        {tech && <p className="cv-tech"><strong>Tech stack</strong> {tech}</p>}
+        {tech && (
+          <div className="cv-tech">
+            <strong>Tech stack</strong>
+            <ul className="tool-strip" aria-label="Tech stack">
+              {tech.split(',').map(t => t.trim()).filter(Boolean).map(t => <ToolChip as="li" key={t} name={t} />)}
+            </ul>
+          </div>
+        )}
       </div>
     </article>
   );
@@ -250,15 +362,17 @@ function SkillGroup({ title, skills, icon }) {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-line">
-        <span className="footer-brand">Chris Kittichod</span>
-        <span aria-hidden="true">·</span>
-        <span>Software Engineer · Hobart, Australia</span>
-      </div>
-      <div className="footer-links">
-        <a href="/llms.txt">llms.txt</a>
-        <a href="/resume.txt">Plain-text resume</a>
-        <span>© 2026</span>
+      <div className="footer-inner">
+        <div className="footer-line">
+          <span className="footer-brand">Chris Kittichod</span>
+          <span aria-hidden="true">·</span>
+          <span>Software engineer in Hobart, Australia</span>
+        </div>
+        <div className="footer-links">
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/resume.txt">Plain-text resume</a>
+          <span>© 2026</span>
+        </div>
       </div>
     </footer>
   );
@@ -505,4 +619,5 @@ Object.assign(window, {
   IconTrophy, IconArrowUpRight, IconArrowLeft, IconExternalLink,
   IconBrainCircuit, IconCpu, IconLayers, IconSearch,
   IconLinkedin, IconGithub, IconMail, IconSun, IconMoon,
+  ToolIcon, ToolChip, ToolText, TOOL_ICON_FILES, resolveToolIcon,
 });

@@ -80,7 +80,7 @@ Accent is confident but sparing: one or two uses per screen plus the occasional 
 
 - Headings and body: **Inter** (variable, optical sizing on). Headings weight 560 to 600 with
   `letter-spacing` -0.03em; `<em>` inside `h1/h2/h3` is upright and accent-coloured: use it once per heading for the emphasised phrase.
-- Body: 17 px (`--text-base: 1.0625rem`), line-height 1.6, measure `--measure` (65ch).
+- Body: 17 px (`--text-base: 1.0625rem`), line-height 1.6. There is no global paragraph width: see "Width rule" below.
 - Meta: **JetBrains Mono**, small uppercase with tracking, for meta labels only (years, step labels, dt keys). Never for sentences, buttons or nav.
 - Scale: `--text-xs .8125` · `sm .9375` · `base 1.0625` · `md 1.375` · `lg 1.75` · `xl 2.375` · `2xl 3.25` · `3xl 4.25` rem.
   Defaults: `h1` clamp 2.75rem to 4.25rem, `h2` clamp 2.125rem to 3.25rem, `h3` 1.375rem. Home hero and the
@@ -89,11 +89,21 @@ Accent is confident but sparing: one or two uses per screen plus the occasional 
 
 ## Layout rules
 
+### Width rule
+
+Text fills its column. There is no global `p { max-width }`; the section's container decides the width.
+A single text column should not run past about 85 characters per line (the check used in review is 90).
+When a column would be wider than that, split the content into two columns (or text beside a list, or a row of
+equal columns) instead of leaving empty space. `--measure` (72ch) stays as a token for blocks that opt in,
+for example a standalone intro or a case-study prose block. Ledes and pull quotes may set their own narrower width.
+Home examples: Who I am is a two-column text block above a three-column recognition row; How I work is a five-column
+row (3 + 2 at medium widths, a compact list on phones); build notes are title beside description.
+
 - Container: `.page-shell` (max 76rem) inside a section with `padding-inline: clamp(1rem, 4vw, 1.5rem)`.
-  Nav, footer and sections all share the same left edge.
-- Section rhythm: `.content-section` (`--space-2xl` block padding), `--roomy` for `--space-3xl`.
-  Alternate paper and `.content-section--surface` bands, and use at most one cobalt block per page.
-- Rules: a **thick** 4 px ink rule (`.rule-thick`, `.section-head--split`, `.index-list`, `.work-steps`) opens a section or list;
+  Nav, footer and sections all share the same left edge. The footer uses `.footer-inner` (same `width: min(100%, container)` and `--gutter` padding as a section), so it cannot drift.
+- Section rhythm: `.content-section` pads with `--section-y` (`clamp(3.5rem, 7vw, 6rem)`), `--roomy` is 1.4 times that.
+  Alternate paper and `.content-section--surface` bands (never two bands of the same tone in a row), and use at most one cobalt block per page.
+- Rules: a **thick** 4 px rule in `var(--rule-strong)` (ink in light; ink mixed 50% into paper in dark, so it is not glaring) (`.rule-thick`, `.section-head--split`, `.index-list`, `.work-steps`) opens a section or list;
   **thin** 1 px `--color-rule-2` rules separate rows. Avoid bordered boxes; use surface tone instead.
 - Asymmetric grids at 60 rem: 7/5 hero, 4/8 label+copy, 5/7 award, staggered second card (`margin-top`).
 - Radii: 6 to 10 px (`--radius-card` 8, `--radius-input` 6, from `radius` in the config). No pills.
@@ -125,11 +135,15 @@ Sections and structure
 
 Chrome
 - Nav: `.site-nav`, `.nav-brand` (wordmark plus accent dot), `.desktop-nav` (active link gets an accent underline via `aria-current="page"`), `.nav-icon-button`, `.mobile-menu`.
-- Footer: `.site-footer` with thick top rule, `.footer-brand`, `.footer-links`.
+- Footer: `.site-footer` (thick top rule) > `.footer-inner` > `.footer-line` (`.footer-brand`) + `.footer-links`.
+- Mobile menu: opens under the nav bar with a hairline `--color-rule-2` bottom edge, `--shadow-card`, and a `--color-backdrop` dim over the page behind it.
 - Command palette: `.command-overlay`, `.command-panel`, `.cp-head`, `.cp-input`, `.cp-kbd`, `.cp-list`, `.cp-group`, `.cp-item(.is-active)`, `.cp-title`, `.cp-sub`.
 
 Home-only blocks (reference for rhythm): `.home-hero` / `.hero-intro` / `.hero-proof` (portrait with accent offset block),
-`.award-feature` (+ `.award-title`, `.award-body`, `.award-photos`), `.who-grid`, `.work-steps`, `.projects-compact`, `.build-notes-list`.
+`.award-feature` (+ `.award-title`, `.award-body`, `.award-photos`; its primary button is block-ink on cobalt in both themes),
+`.who-grid` (`.who-copy` two columns, `.who-side` recognition `.proof-list` three columns), `.work-steps` (five columns from 72 rem,
+3 + 2 from 40 rem), `.toolkit-line` (chips), `.projects-compact` (equal-height cards, no stagger), `.build-notes-list`.
+Home section order alternates paper, surface: Who I am (paper), How I work (surface), More projects (paper), Build notes (surface).
 
 ## CSS organisation (`index.html`)
 
@@ -144,11 +158,12 @@ Works/About rules still carry some legacy `!important` and hairline-box styling 
 - One page-load entrance (`.page-enter`, via `FadeIn`). Body sections are static.
 - Hover only inside `(hover: hover) and (pointer: fine)`: buttons invert to ink, titles turn accent, card images scale 1.03, arrows nudge.
 - Reduced motion removes animation and transitions.
+- Dark theme notes: the page is `#13161C`, bands `#1A1E24`, chips and image mats `#252930`. Thick rules use `--rule-strong` (muted, not ink). The cobalt block stays `#102A5F` and keeps its cream text; its button is cream on cobalt. The portrait offset block uses the lifted dark accent. Focus rings use `--color-focus`.
 - Dark mode via `data-theme` on `<html>`. An inline script in `<head>` sets it before first paint: light unless `localStorage.theme` is `dark` (written by the nav toggle). The device setting is ignored.
 
 ## Copy and voice
 
-British English. Primary CTA labels are destination-specific ("View my projects", "Read the case study").
+British English, first person, calm. Say what it does, not how it feels: short sentences, concrete nouns, no em dashes, no filler or stacked abstract nouns (the owner's unslop checklist). Primary CTA labels are destination-specific ("View my projects", "Read the case study").
 Resume: "Open resume PDF"; secondary "Plain-text resume".
 
 ## Per-page notes
