@@ -5,8 +5,8 @@
 > Technology and Systems at the University of Tasmania (2025 to May 2027). His
 > background as a Business Analyst and Product Owner is a strength: he
 > combines requirements, process improvement, solution design,
-> implementation, testing, and iteration. He is seeking internships and
-> graduate roles.
+> implementation, testing, and iteration. He takes on software projects for
+> Tasmanian businesses.
 
 ## Summary
 
@@ -69,9 +69,9 @@ engineering, Design Thinking.
 
 ## Availability
 
-- Open to software engineering internships and graduate roles
-- Open to AI-enabled product roles, and to Technical Business Analyst,
-  Digital Business Analyst, and Product Owner roles
+- Available for project work with Tasmanian businesses: discovery and
+  scoping, web and mobile builds, and replacing legacy systems and paper
+  processes
 - Based in Hobart, Tasmania; open to remote
 
 ## Supporting documents

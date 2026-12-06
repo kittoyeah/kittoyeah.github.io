@@ -540,6 +540,11 @@
     .work-step .process-step-number { grid-row: span 2; margin: 0; font-size: 1.75rem; line-height: 1.2; }
     .work-step h3 { margin: 0; font-size: 1.375rem; font-weight: 620; line-height: 1.2; letter-spacing: -0.02em; }
     .work-step p { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.55; }
+    .skill-group.services-item { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .services-item p { color: var(--color-ink-2); }
+    .services-item ul { margin-bottom: var(--space-xs); }
+    .services-item .services-proof { margin-top: auto; padding-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule-2); color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
+    .services-close { margin-top: var(--space-md); color: var(--color-ink-2); }
     .section-head--split + .work-steps,
     .section-head--split + .build-notes-list.index-list { border-top: var(--rule-hair) solid var(--color-rule-2); }
     .toolkit-line { display: grid; gap: var(--space-xs); margin-top: var(--space-lg); }
@@ -929,6 +934,7 @@
     }
 
     @media (min-width: 60rem) {
+      .services-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-xl); }
       .case-layout { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-xl); align-items: start; }
       .case-toc { display: block; position: sticky; top: 6.5rem; max-height: calc(100vh - 8rem); overflow-y: auto; padding-bottom: var(--space-sm); }
       .case-mobile-toc { display: none; }
@@ -1086,7 +1092,6 @@
       .cv-list--compact .cv-row { grid-template-columns: minmax(0, 1fr); border-top: 0; border-bottom: 0; padding-top: 0; }
       .cv-list--compact .cv-period { flex-direction: row; padding-top: 0; }
       .cv-list--compact .cv-row { align-content: start; }
-      .cv-list--compact .cv-row:not(:has(.cv-logo)) .cv-body { padding-top: calc(3.5rem + var(--space-2xs)); }
       .about-contact-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-xl); }
     }
     @media (min-width: 64rem) {

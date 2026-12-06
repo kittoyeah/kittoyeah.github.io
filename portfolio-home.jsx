@@ -153,6 +153,28 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="content-section content-section--surface" aria-labelledby="services-heading">
+        <div className="page-shell">
+          <div className="section-head">
+            <h2 id="services-heading">What I <em>offer</em></h2>
+            <p>Three ways to work with me. Most projects use all three, in this order.</p>
+          </div>
+          <div className="skill-index services-list">
+            {SERVICES.map(service => (
+              <article className="skill-group services-item" key={service.title}>
+                <h3>{service.title}</h3>
+                <p>{service.desc}</p>
+                <ul>
+                  {service.items.map(item => <li key={item}>{item}</li>)}
+                </ul>
+                <p className="services-proof">{service.proof}</p>
+              </article>
+            ))}
+          </div>
+          <p className="services-close">Not sure which one you need? <NavTo to="/about" className="text-link">Let&rsquo;s talk</NavTo>.</p>
+        </div>
+      </section>
+
       <HowIWorkSection />
 
       <section className="content-section" aria-labelledby="selected-work-heading">
@@ -205,6 +227,27 @@ function HomePage() {
     </div>
   );
 }
+
+const SERVICES = [
+  {
+    title: 'Discovery and scoping',
+    desc: 'I find out what the problem really is before anyone pays for software.',
+    items: ['Interviews and workshops with owners, staff and users', 'Maps of how the work runs today and how it should run', 'Requirements, MVP scope and priorities'],
+    proof: '20+ Design Thinking workshops for organisations including SCG, PTT EP and Central Group.',
+  },
+  {
+    title: 'Web and mobile builds',
+    desc: 'I design and build the whole system, then ship it.',
+    items: ['Data model, backend services and third-party integrations', 'Staff web platforms and mobile apps', 'Testing, release and user acceptance'],
+    proof: 'Amigos Translate, a staff web platform and interpreter app, live in Hobart.',
+  },
+  {
+    title: 'Replacing legacy systems and paper',
+    desc: 'I turn work that runs on email, paper and spreadsheets into one connected system.',
+    items: ['Automated workflows such as job matching, compliance checks and pay calculation', 'Email workflows that keep staff and customers informed', 'Screen-by-screen UX improvements based on real use'],
+    proof: 'Winner, University of Tasmania Outstanding ICT Individual Project (Business Process Improvement).',
+  },
+];
 
 const TOOLKIT = ['React', 'TypeScript', 'Node.js', 'Next.js', 'React Native', 'PostgreSQL', 'Prisma', 'Supabase', 'SQL', 'AWS', 'GitHub', 'Playwright', 'Claude Code', 'Jira', 'Confluence', 'Figma', 'Miro'];
 

@@ -166,7 +166,7 @@ function AboutPage() {
           <h2 id="education-heading">Education</h2>
           <div className="cv-list cv-list--compact">
             <ExperienceRow logo={<img src="/assets/utas-logo.svg" alt="" width="130" height="27" loading="lazy" />} company="University of Tasmania" role="Master of Information Technology and Systems" period="2025–May 2027" desc="Hobart, Tasmania. Studying systems, data, prototyping and AI workflows." />
-            <ExperienceRow company="Thammasat University" role="Bachelor of Political Science, Politics & Government" period="2015–2019" desc="Bangkok, Thailand." />
+            <ExperienceRow logo={<img src="/assets/thammasat-logo.png" alt="" width="100" height="100" loading="lazy" />} company="Thammasat University" role="Bachelor of Political Science, Politics & Government" period="2015–2019" desc="Bangkok, Thailand." />
           </div>
         </div>
       </section>
@@ -191,7 +191,7 @@ function AboutPage() {
         <div className="page-shell about-contact-grid">
           <div className="about-contact-copy">
             <h2 id="contact-heading">Let's <em>talk</em>.</h2>
-            <p className="about-contact-lede">Open to internships and graduate roles in technical business analysis, digital business analysis, product ownership and AI-enabled product delivery.</p>
+            <p className="about-contact-lede">I take on projects with Tasmanian businesses: discovery and scoping, web and mobile builds, and replacing legacy systems and paper processes. Tell me what is slowing your team down.</p>
             <div className="contact-links">
               <ContactLink label="Call 0466 962 259" href="tel:0466962259" />
               <ContactLink label="LinkedIn profile" href="https://www.linkedin.com/in/chris-thiraphadungphong-264415162/" external />
