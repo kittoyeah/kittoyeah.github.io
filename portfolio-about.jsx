@@ -16,7 +16,7 @@ function AboutPage() {
             <h1>About</h1>
             <div className="about-intro-copy">
               <p>
-                I’m a Technical Business Analyst who starts with the people closest to a process. I map the current workflow, surface constraints, and turn what I learn into structured, testable requirements: data models, user stories, acceptance criteria, and functional specifications a delivery team can build from.
+                I’m a software engineer who began as a Technical Business Analyst, and I still start with the people closest to a process. I map the current workflow, surface constraints, and turn what I learn into structured, testable requirements: data models, user stories, acceptance criteria, and functional specifications a delivery team can build from.
               </p>
               <p>
                 I have facilitated more than 20 Design Thinking workshops with large Thai organisations and worked across insurance, health technology, marketplaces, and service operations. Prototypes and UAT keep decisions grounded before and after delivery.
@@ -76,7 +76,7 @@ function AboutPage() {
           <div className="about-content">
             <ExperienceRow
               company="Amigos Interpreters & Translators"
-              role="Business Analyst & Developer"
+              role="Business Systems Analyst and Developer"
               period="July 2026–Present"
               desc="Building a staff web platform and interpreter mobile app for a Hobart interpreting business, replacing fragmented email and paper processes with connected job matching, compliance, completion, and payment workflows. Combining business analysis, product ownership, and software development to improve operational efficiency, streamline communication, strengthen compliance, and save time for staff and interpreters."
               details={[

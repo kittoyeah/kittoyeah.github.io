@@ -1,9 +1,26 @@
 # Chris Kittichod - Portfolio Guide
 
-> Machine-readable guide to Chris Kittichod's portfolio. Chris is a
-> Technical Business Analyst and Product Owner based in Hobart, Tasmania,
-> completing a Master of Information Technology and Systems at the
-> University of Tasmania.
+> Machine-readable guide to Chris Kittichod's portfolio. Chris is a software
+> engineer based in Hobart, Tasmania, completing a Master of Information
+> Technology and Systems at the University of Tasmania (2025 to May 2027). His
+> background as a Business Analyst and Product Owner is a strength: he
+> combines requirements, process improvement, solution design,
+> implementation, testing, and iteration. He is seeking internships and
+> graduate roles.
+
+## Summary
+
+Chris Kittichod is a software engineer with 3+ years of experience
+delivering digital products across start-up and corporate environments, with
+a Business Analyst and Product Owner background. He is currently Business
+Systems Analyst and Developer at Amigos Interpreters & Translators.
+
+Current focus:
+
+- Hands-on software delivery and specification-driven development
+- Stakeholder discovery, workflow analysis, and shared problem definition
+- Requirements, user stories, acceptance criteria, MVP scope, and UAT
+- Product ownership and collaboration across business, design, and engineering
 
 ## Primary pages
 
@@ -19,18 +36,43 @@
 
 ## Project case studies
 
-- [Amigo Translator](https://kittoyeah.github.io/works/amigo/): Staff web
-  platform and interpreter mobile app covering matching, compliance, job
-  completion, and payment workflows.
-- [SabaiHub](https://kittoyeah.github.io/works/sabaihub/): Production SaaS
-  platform for Thai massage businesses in Australia.
-- [Connection Review Copilot](https://kittoyeah.github.io/works/connection-copilot/):
-  Human-in-the-loop, multi-agent workflow for utility connection reviews.
-- [MyBusiness.gov](https://kittoyeah.github.io/works/mybusiness-gov/):
-  GovHack 2025 project helping small businesses find permits, licences,
-  and support programs.
-- [RegionalMate](https://kittoyeah.github.io/works/regionalmate/): IBM
-  watsonx.ai Hackathon project for regional relocation planning.
+1. [Amigos Translate](https://kittoyeah.github.io/works/amigo/) (also listed
+   as Amigo Translator): the lead project. Operations platform for a Hobart
+   interpreting business, with a staff web platform and interpreter mobile
+   app covering job matching, compliance, job completion, and payment
+   workflows. Recognised as UTAS Outstanding ICT Individual Project and with
+   the Business Process Improvement award, sponsored by Sportstech Tasmania.
+2. [SabaiHub](https://kittoyeah.github.io/works/sabaihub/): Production SaaS
+   platform for Thai massage businesses in Australia, built and launched from
+   discovery through deployment and live operator feedback.
+3. [Connection Review Copilot](https://kittoyeah.github.io/works/connection-copilot/):
+   Human-in-the-loop, multi-agent workflow for utility connection reviews.
+4. [MyBusiness.gov](https://kittoyeah.github.io/works/mybusiness-gov/):
+   GovHack 2025 proof-of-concept helping small businesses navigate permits,
+   licences, tax obligations, and support programs; Runner-up, Tasmania's
+   sole nominee, GovHack 2025.
+5. [RegionalMate](https://kittoyeah.github.io/works/regionalmate/): AI-powered
+   relocation planning platform for the IBM watsonx.ai Hackathon 2025,
+   selected in the Global Top 50.
+
+## Education
+
+- Master of Information Technology and Systems, University of Tasmania, 2025
+  to May 2027
+- Bachelor of Political Science, Thammasat University, 2015 to 2019
+
+## Skills
+
+Next.js, React, TypeScript, Supabase, PostgreSQL, Prisma, AWS Bedrock,
+Claude, Codex, IBM watsonx.ai, Figma, system design, requirements
+engineering, Design Thinking.
+
+## Availability
+
+- Open to software engineering internships and graduate roles
+- Open to AI-enabled product roles, and to Technical Business Analyst,
+  Digital Business Analyst, and Product Owner roles
+- Based in Hobart, Tasmania; open to remote
 
 ## Supporting documents
 
@@ -44,9 +86,10 @@
 ## Identity and contact
 
 - Full name: Kittichod (Chris) Thiraphadungphong
-- Preferred name: Chris Kittichod
-- Role: Technical Business Analyst / Product Owner
+- Preferred name: Chris Kittichod (also known as Chris Thiraphadungphong)
+- Role: Software engineer (Business Analyst and Product Owner background)
 - Location: Hobart, Tasmania, Australia
+- Website: https://kittoyeah.github.io/
 - Email: chris.kittichod@gmail.com
 - LinkedIn: https://www.linkedin.com/in/chris-thiraphadungphong-264415162/
 - GitHub: https://github.com/kittoyeah

@@ -252,7 +252,7 @@ function Footer() {
       <div className="footer-line">
         <span>Chris Kittichod</span>
         <span aria-hidden="true">·</span>
-        <span>Technical Business Analyst · Hobart, Australia</span>
+        <span>Software Engineer · Hobart, Australia</span>
       </div>
       <div className="footer-links">
         <a href="/llms.txt">llms.txt</a>
@@ -351,7 +351,7 @@ function IconSearch({ size = 14 }) {
 
 function buildPaletteItems() {
   const pages = [
-    { id: 'home', title: 'Home', subtitle: 'Technical BA and Product Owner turning complex workflows into delivery-ready systems', kind: 'Page', route: '/' },
+    { id: 'home', title: 'Home', subtitle: 'Software engineer with a business analyst background, building end-to-end systems for Tasmanian businesses', kind: 'Page', route: '/' },
     { id: 'about', title: 'About', subtitle: 'Background, how I work, writing, and contact', kind: 'Page', route: '/about' },
     { id: 'works', title: 'Projects', subtitle: 'Selected projects and case studies', kind: 'Page', route: '/works' },
   ];

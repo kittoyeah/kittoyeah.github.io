@@ -10,23 +10,25 @@ Portfolio: http://kittoyeah.github.io
 SUMMARY
 ============================================================================
 
-Business Analyst and Product Owner with 3+ years' experience delivering
-digital products across start-up and corporate environments. Skilled in
-Design Thinking, requirements elicitation and analysis, process improvement,
-solution design, and stakeholder collaboration across business and technical
-teams.
+Software engineer based in Hobart, Tasmania, who builds end to end: from
+discovery and requirements through data modelling, web and mobile
+implementation, testing, release, and user acceptance. Winner of the
+University of Tasmania Outstanding ICT Individual Project (Business Process
+Improvement) award, sponsored by Sportstech Tasmania, for the Digital
+Transformation Project for Amigos Translate: a staff web platform and
+interpreter mobile app for a Hobart interpreting business.
 
-Currently completing a Master of IT in Tasmania while expanding into
-hands-on software delivery, including an end-to-end staff web platform and
-interpreter mobile app for a Hobart business, a production SaaS platform with
-active users, and recognised projects at GovHack and the IBM watsonx.ai
-Hackathon.
+Previously 3+ years as a Business Analyst and Product Owner delivering
+digital products across start-up and corporate environments, with Design
+Thinking, requirements elicitation, process improvement, and stakeholder
+collaboration. That background is the differentiator: problems are understood
+and scoped before they are built.
 
-Experienced in taking problems from discovery and workflow analysis through
-product definition, implementation, testing, and iteration. Seeking
-opportunities that combine business analysis, product delivery, and
-technology implementation to create practical value for organisations and
-users.
+Also delivered a production SaaS platform with active users, and recognised
+projects at GovHack and the IBM watsonx.ai Hackathon. Currently completing a
+Master of Information Technology and Systems at the University of Tasmania and
+seeking software engineering opportunities with Tasmanian businesses and IT
+firms.
 
 ============================================================================
 KEY CAPABILITIES
@@ -70,7 +72,7 @@ PROFESSIONAL EXPERIENCE
 ============================================================================
 
 Amigos Interpreters & Translators
-Business Analyst & Developer | July 2026 - Present
+Business Systems Analyst and Developer | July 2026 - Present
 
 Building a staff web platform and interpreter mobile app for a Hobart
 interpreting business, replacing fragmented email and paper processes with
@@ -174,6 +176,12 @@ Design Thinking Facilitator | May 2019 - December 2023
 ============================================================================
 ACHIEVEMENTS
 ============================================================================
+
+University of Tasmania
+Outstanding ICT Individual Project, Business Process Improvement (sponsored by
+Sportstech Tasmania)
+
+- Awarded for the Digital Transformation Project for Amigos Translate.
 
 GovHack 2025
 Runner-up, The Red Tape Navigator (Department of Finance) | November 2025

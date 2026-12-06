@@ -118,17 +118,18 @@ const TECH_STACK_ICONS = {
 };
 
 const DEFAULT_SECTION_ORDER = [
-  'summary', 'prototypeWalkthrough', 'tools', 'overview', 'metrics',
+  'summary', 'recognition', 'prototypeWalkthrough', 'tools', 'overview', 'metrics',
   'problemStatement', 'goals', 'solution', 'beforeAfter', 'keyDeliverables',
-  'requirementsSample', 'myContribution', 'architecture', 'modules', 'skillsDemonstrated', 'engineeringDecisions',
+  'requirementsSample', 'myContribution', 'timeline', 'architecture', 'modules', 'gallery', 'skillsDemonstrated', 'engineeringDecisions',
   'challengeApproachPairs', 'challenges', 'approaches', 'tradeoffs', 'lessons',
   'outcomes', 'buildNotes', 'nextStage', 'screenshots',
 ];
 
-function getSectionDefs(project, buildNotes) {
+function getSectionDefs(project, buildNotes, galleryItems = []) {
   const hasPairs = !!project.challengeApproachPairs;
   return {
     summary: { label: 'TL;DR', compact: true, has: !!project.summary, render: () => <Summary summary={project.summary} /> },
+    recognition: { label: 'Recognition', has: !!project.award, render: () => <RecognitionBlock award={project.award} /> },
     prototypeWalkthrough: { label: 'Prototype Walkthrough', has: !!project.prototypeWalkthrough, render: () => <PrototypeWalkthrough walkthrough={project.prototypeWalkthrough} prototypeUrl={project.prototypeUrl} projectTitle={project.title} /> },
     tools: { label: project.toolsLabel || 'Tech Stack', has: !!project.tools, render: () => <TechStackList tools={project.tools} /> },
     overview: { label: 'Overview', has: !!project.overview, render: () => <TextBlock content={project.overview} /> },
@@ -156,8 +157,10 @@ function getSectionDefs(project, buildNotes) {
         {project.workPhases && <div style={{ marginTop: '1.5rem' }}><WorkPhaseList phases={project.workPhases} /></div>}
       </>
     ) },
+    timeline: { label: 'End-to-end delivery', has: !!project.timeline, render: () => <DeliveryTimeline stages={project.timeline} /> },
     architecture: { label: 'System Architecture', has: !!project.architecture, render: () => <ArchitectureBlock architecture={project.architecture} title={project.title} /> },
     modules: { label: 'Features', has: !!project.modules, render: () => <BentoGrid items={project.modules} /> },
+    gallery: { label: 'Screens', has: galleryItems.length > 0, render: () => <ScreenGallery items={galleryItems} /> },
     skillsDemonstrated: { label: 'Skills Demonstrated', has: !!project.skillsDemonstrated, render: () => <TagList items={project.skillsDemonstrated} /> },
     engineeringDecisions: { label: 'Engineering Decisions', has: !!project.engineeringDecisions, render: () => <LineList items={project.engineeringDecisions} /> },
     challengeApproachPairs: { label: 'Challenges + Approaches', has: hasPairs, render: () => <ChallengeApproachGrid pairs={project.challengeApproachPairs} /> },
@@ -311,6 +314,91 @@ function ScreenshotsBlock({ screenshots }) {
   );
 }
 
+// Probes each expected screenshot and keeps only the ones that load, so a
+// missing file never renders a broken image and an empty gallery hides itself.
+function useLoadedGallery(gallery) {
+  const [loaded, setLoaded] = React.useState([]);
+  React.useEffect(() => {
+    if (!gallery || !gallery.items) { setLoaded([]); return undefined; }
+    let cancelled = false;
+    const found = new Array(gallery.items.length).fill(null);
+    let pending = gallery.items.length;
+    const finish = () => {
+      pending -= 1;
+      if (pending === 0 && !cancelled) setLoaded(found.filter(Boolean));
+    };
+    gallery.items.forEach((item, i) => {
+      const probe = new Image();
+      const src = `/${gallery.dir}${item.file}`;
+      probe.onload = () => { found[i] = { ...item, src, width: probe.naturalWidth, height: probe.naturalHeight }; finish(); };
+      probe.onerror = finish;
+      probe.src = src;
+    });
+    return () => { cancelled = true; };
+  }, [gallery]);
+  return loaded;
+}
+
+function ScreenGallery({ items }) {
+  return (
+    <div>
+      <p style={{ fontSize: '16px', color: 'var(--color-muted)', lineHeight: 1.75, margin: '0 0 1.25rem' }}>
+        Screens from the Amigos Translate staff web platform.
+      </p>
+      <ul className="case-gallery">
+        {items.map(item => (
+          <li key={item.file}>
+            <figure>
+              <img
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+                onError={e => { const li = e.currentTarget.closest('li'); if (li) li.hidden = true; }}
+              />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function RecognitionBlock({ award }) {
+  return (
+    <div className="case-award">
+      <AwardDetails award={award} />
+      <AwardPhotos award={award} />
+    </div>
+  );
+}
+
+function DeliveryTimeline({ stages }) {
+  return (
+    <div>
+      <p style={{ fontSize: '16px', color: 'var(--color-muted)', lineHeight: 1.75, margin: '0 0 1.5rem', maxWidth: '62ch' }}>
+        One person carried the work from the first conversation to the release, switching between analyst, product owner, and developer as each stage needed.
+      </p>
+      <ol className="case-timeline">
+        {stages.map((stage, i) => (
+          <li key={stage.stage}>
+            <span className="case-timeline-marker" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div className="case-timeline-body">
+              <h3>{stage.stage}</h3>
+              <p>{stage.copy}</p>
+              <ul className="case-timeline-hats" aria-label="Roles involved">
+                {stage.hats.map(hat => <li key={hat}>{hat}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works", backLabel = "Back to Works", disablePrevNext = false }) {
   const { navigate } = useRouter();
   const project = collection.find(p => p.id === id);
@@ -319,6 +407,8 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
     if (!project) navigate(backTo);
   }, [project]);
 
+  const galleryItems = useLoadedGallery(project && project.gallery);
+
   if (!project) return null;
 
   const idx = collection.findIndex(p => p.id === id);
@@ -326,7 +416,7 @@ function ProjectDetailPage({ id, collection = window.PROJECTS, backTo = "/works"
   const next = disablePrevNext ? null : (collection[idx + 1] || null);
   const buildNotes = project.id === 'sabaihub' ? (window.BUILD_NOTES || []).filter(note => note.parentId === 'sabaihub') : [];
   const sectionLabel = (key, fallback) => project.sectionLabels?.[key] || fallback;
-  const sectionDefs = getSectionDefs(project, buildNotes);
+  const sectionDefs = getSectionDefs(project, buildNotes, galleryItems);
   const sectionOrder = project.sectionOrder || DEFAULT_SECTION_ORDER;
   const orderedSections = sectionOrder
     .map(key => ({ key, def: sectionDefs[key] }))
