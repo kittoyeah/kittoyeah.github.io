@@ -121,13 +121,14 @@ function HomePage() {
           <div className="who-grid">
             <h2 id="who-i-am-heading">Who I <em>am</em></h2>
             <div className="who-copy">
-              <p className="lede">I build software from the first conversation to release.</p>
+              <p className="lede">I take a business problem from first conversation to shipped software, end to end.</p>
               <div className="who-col">
-                <p>Most of my projects start with a conversation, not a spec. I learn how the work actually gets done, then design and build the whole system, from the database to the app on someone's phone.</p>
+                <p>I start by helping you define the vision and scope, then the MVP: system design, functional requirements, features and modules. From there I go page by page, screen by screen, to get the UX and UI right, then test, check and ship. I do all of it myself, with agentic AI engineering.</p>
+                <p>In Hobart I delivered Amigos Translate for Amigos Interpreters &amp; Translators: a staff web platform and an interpreter mobile app, live with real users, replacing their legacy system and paper-based processes.</p>
                 <p>I spent three years as a business analyst and product owner at an insurer, a health-tech company and a service marketplace in Thailand. That is still how I start every project: with the people and the problem, before any code.</p>
               </div>
               <div className="who-col">
-                <p>I am finishing a Master of Information Technology and Systems at the University of Tasmania. I want to build software for Tasmanian businesses.</p>
+                <p>I finish a Master of Information Technology and Systems at the University of Tasmania in May 2027, and I'm taking on projects with Tasmanian businesses now. If part of your business still runs on email, paper or spreadsheets, <NavTo to="/about" className="text-link">let's talk</NavTo>.</p>
                 <div className="who-block">
                 <h3 className="meta-label">Delivered</h3>
                 <ul>
