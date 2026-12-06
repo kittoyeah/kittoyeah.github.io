@@ -172,10 +172,10 @@ function NavTo({ to, children, className, onClick, style, onMouseEnter, onMouseL
 }
 
 // ── Theme ────────────────────────────────────────────────────
-const ThemeCtx = React.createContext({ isDark: true, toggle: () => {} });
+const ThemeCtx = React.createContext({ isDark: false, toggle: () => {} });
 function ThemeProvider({ children }) {
-  // The inline script in index.html has already set data-theme: dark unless a light choice was stored.
-  const [isDark, setIsDark] = React.useState(() => document.documentElement.getAttribute('data-theme') !== 'light');
+  // The inline script in index.html has already set data-theme: light unless a dark choice was stored.
+  const [isDark, setIsDark] = React.useState(() => document.documentElement.getAttribute('data-theme') === 'dark');
   const toggle = () => {
     setIsDark(d => {
       const next = !d;

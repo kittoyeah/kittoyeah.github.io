@@ -6,13 +6,13 @@ sections. Put page-specific rules in your page's section only.
 
 ## Genre
 
-Blue and black, dark first. A quiet, precise editorial feel: Inter for everything, big type,
+Blue and black, light by default. A quiet, precise editorial feel: Inter for everything, big type,
 generous whitespace, asymmetric grids, image-led blocks. Hierarchy comes from scale, weight and a
 few deliberate rules, not from boxes. Cobalt blue is the only accent; gold appears only as the
 award ("proof") colour. Radii are 6 to 10 px, borders are hairlines, and there is almost no shadow
 (only a faint `--shadow-card` on the command palette).
 
-Dark is the default theme. Light stays available through the nav toggle.
+Light (cool paper, cobalt blue) is the default theme for everyone, whatever the device setting. Dark stays available through the nav toggle.
 
 ## Brand workflow (config, generator, canvas)
 
@@ -144,7 +144,7 @@ Works/About rules still carry some legacy `!important` and hairline-box styling 
 - One page-load entrance (`.page-enter`, via `FadeIn`). Body sections are static.
 - Hover only inside `(hover: hover) and (pointer: fine)`: buttons invert to ink, titles turn accent, card images scale 1.03, arrows nudge.
 - Reduced motion removes animation and transitions.
-- Dark mode via `data-theme` on `<html>`. An inline script in `<head>` sets it before first paint: dark unless `localStorage.theme` is `light` (written by the nav toggle). The device setting is ignored.
+- Dark mode via `data-theme` on `<html>`. An inline script in `<head>` sets it before first paint: light unless `localStorage.theme` is `dark` (written by the nav toggle). The device setting is ignored.
 
 ## Copy and voice
 
@@ -160,4 +160,4 @@ Resume: "Open resume PDF"; secondary "Plain-text resume".
 
 1. Edit `brand.config.mjs` (brand blue, neutrals, ink, gold, fonts, radius).
 2. Run `npm run brand`. It rewrites `tokens.css` and `brand-canvas.html`, and stops with the pair and ratio if contrast fails.
-3. Open `brand-canvas.html` in a browser and agree the colours by eye in both themes, then restyle pages.
+3. Open `brand-canvas.html` in a browser and agree the colours by eye in both themes (light is the default), then restyle pages.

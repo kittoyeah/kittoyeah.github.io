@@ -185,7 +185,7 @@ async function buildPrerenderer() {
     'const matchMediaStub = () => ({ matches: true, media: "", onchange: null, addEventListener: noop, removeEventListener: noop, addListener: noop, removeListener: noop, dispatchEvent: () => false });',
     'class IntersectionObserverStub { constructor() {} observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } }',
     'const documentStub = {',
-    '  documentElement: { setAttribute: noop, getAttribute: () => "dark", style: {} },',
+    '  documentElement: { setAttribute: noop, getAttribute: () => "light", style: {} },',
     '  body: { style: {} },',
     '  getElementById: () => null,',
     '  querySelector: () => null,',

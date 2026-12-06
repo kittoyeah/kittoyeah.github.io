@@ -5,7 +5,7 @@ export default {
   // Name shown on the canvas page.
   name: 'Chris Kittichod',
 
-  // Brand blue as a six-digit hex. Used as is in light mode; dark mode derives a lifted tint from it.
+  // Brand blue as a six-digit hex. Used as is in light mode (the default theme); the optional dark mode derives a lifted tint from it.
   brand: '#2358C8',
 
   // Tint of every grey: hue in degrees (258 leans cool blue) and the base chroma (0 is pure grey).
