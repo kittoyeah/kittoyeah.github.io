@@ -179,11 +179,11 @@ window.PROJECTS = [
     gallery: {
       dir: "assets/amigo-screens/",
       items: [
-        { file: "dashboard.png", title: "Dashboard", alt: "Amigos Translate staff dashboard screen", caption: "Staff dashboard" },
-        { file: "bookings.png", title: "Bookings", alt: "Amigos Translate bookings list screen", caption: "Bookings" },
-        { file: "booking-detail.png", title: "Booking detail", alt: "Amigos Translate booking detail screen", caption: "Booking detail" },
-        { file: "allocation.png", title: "Allocation", alt: "Amigos Translate interpreter allocation screen", caption: "Interpreter allocation" },
-        { file: "admin.png", title: "Admin", alt: "Amigos Translate admin screen", caption: "Admin" }
+        { file: "05-voucher-pay-calculation.png", title: "Voucher and pay approval", alt: "Amigos Translate completed-job voucher showing pay calculation, after-hours loading, amount payable and an Approve voucher button", caption: "Voucher review: pay is calculated and shown before staff approve it" },
+        { file: "04-find-interpreters.png", title: "Interpreter matching", alt: "Amigos Translate matching window listing eligible interpreters for a Spanish booking, closest first", caption: "Matching: eligible interpreters for a booking, closest first" },
+        { file: "01-jobs-board.png", title: "Jobs board", alt: "Amigos Translate jobs board listing completed, offering and open jobs with the assigned interpreter", caption: "Jobs board: every booking and its status in one place" },
+        { file: "02-job-detail.png", title: "Job detail", alt: "Amigos Translate booking detail with client, location, NAATI level and references", caption: "Booking detail: client, location and required accreditation" },
+        { file: "06-interpreters.png", title: "Interpreters", alt: "Amigos Translate interpreter list with status, languages and suburbs across Tasmania", caption: "Interpreters: status, languages and location across Tasmania" }
       ]
     },
     skillsDemonstrated: [
